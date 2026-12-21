@@ -318,8 +318,9 @@ function nilaiKandidat_(it, judul, penulis) {
   var j1 = rapiCari_(tanpaKurung(judul)), j2 = rapiCari_(tanpaKurung(vi.title)), j3 = rapiCari_(tanpaKurung(vi.title) + ' ' + (vi.subtitle || ''));
   var sJ = 0;
   if (j1 && (j1 === j2 || j1 === j3)) sJ = 3;
-  else if (j1 && j2 && (j2.indexOf(j1) === 0 || j1.indexOf(j2) === 0)) sJ = 2.5;
-  else if (j1 && j2 && (j2.indexOf(j1) >= 0 || j1.indexOf(j2) >= 0)) sJ = 2;
+  else if (j1 && j2 && j2.indexOf(j1 + ' ') === 0) sJ = 2.5;          // judul mereka = judul kita + anak judul
+  else if (j1 && j2 && j2.indexOf(' ' + j1 + ' ') >= 0) sJ = 2;         // judul kita utuh di dalam judul mereka
+  else if (j1 && j2 && (j1.indexOf(j2) >= 0 || j2.indexOf(j1) >= 0)) sJ = 1; // judul mereka lebih pendek: bisa buku lain
   else {
     var t1 = j1.split(' ').filter(function (w) { return w.length > 2; });
     var t2 = ' ' + j3 + ' ';
@@ -391,7 +392,44 @@ function isiCoverOtomatis() {
     ui.alert('Kunci Google Books belum ada', 'Simpan kunci API di Apps Script › Project Settings › Script Properties dengan nama BOOKS_KEY.', ui.ButtonSet.OK);
     return;
   }
-  var hasil = denganKunci_(function () {
+  var hasil = isiCover_();
+  var h = hasil.hitung;
+  ui.alert('Pencarian cover selesai',
+    'Cocok: ' + h.OK + '\nPerlu dicek: ' + h.Ragu + '\nTidak ketemu: ' + h['Tidak ketemu'] + '\nDilewati (sudah ada cover): ' + h.lewat +
+    '\n\nLihat kolom "Cek Cover" di tab Koleksi untuk rinciannya.', ui.ButtonSet.OK);
+}
+
+// Dijalankan dari editor Apps Script: sama dengan menu 3, hasilnya di log.
+function isiCoverDariEditor() { Logger.log(JSON.stringify(isiCover_())); }
+
+// Dijalankan dari editor: memeriksa ulang cover otomatis (OK/Ragu) dengan aturan terbaru.
+// Cover yang ternyata milik buku lain dihapus supaya bisa dicari ulang.
+function periksaUlangCover() {
+  var key = kunciBooks_();
+  var log = denganKunci_(function () {
+    var d = baca_(), catatan = [];
+    d.buku.forEach(function (b) {
+      if (!(b.cekCover === 'OK' || b.cekCover === 'Ragu') || !b.gb) return;
+      var id = (/[?&]id=([^&]+)/.exec(b.gb) || [])[1];
+      if (!id) return;
+      var it = ambilJson_('https://www.googleapis.com/books/v1/volumes/' + id + '?country=ID&key=' + encodeURIComponent(key));
+      var k = nilaiKandidat_(it, b.judul, b.penulis), n = nilaiHasil_([k]);
+      var baru = {};
+      Object.keys(b).forEach(function (x) { baru[x] = b[x]; });
+      if (n.status === b.cekCover) return;
+      if (n.status === 'Tidak ketemu') { baru.cover = ''; baru.gb = ''; baru.cekCover = ''; }
+      else baru.cekCover = n.status;
+      tulis_(d, b, baru);
+      catatan.push(b.no + '. ' + b.judul + ' → ' + (baru.cekCover || 'dihapus, cari ulang') + ' (Google: ' + k.judul + ' / ' + k.penulis + ')');
+      Utilities.sleep(120);
+    });
+    return catatan;
+  });
+  Logger.log(log.length ? log.join('\n') : 'Semua cover otomatis tetap cocok.');
+}
+
+function isiCover_() {
+  return denganKunci_(function () {
     var d = baca_(), hitung = { OK: 0, Ragu: 0, 'Tidak ketemu': 0, lewat: 0 }, ragu = [], tidak = [];
     d.buku.forEach(function (b) {
       if (b.cover || b.cekCover === 'Manual' || b.cekCover === 'Dipilih') { hitung.lewat++; return; }
@@ -412,10 +450,6 @@ function isiCoverOtomatis() {
     });
     return { hitung: hitung, ragu: ragu, tidak: tidak };
   });
-  var h = hasil.hitung;
-  ui.alert('Pencarian cover selesai',
-    'Cocok: ' + h.OK + '\nPerlu dicek: ' + h.Ragu + '\nTidak ketemu: ' + h['Tidak ketemu'] + '\nDilewati (sudah ada cover): ' + h.lewat +
-    '\n\nLihat kolom "Cek Cover" di tab Koleksi untuk rinciannya.', ui.ButtonSet.OK);
 }
 
 // ---------- bantuan ----------
