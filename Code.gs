@@ -360,6 +360,13 @@ function ambilJson_(url) {
   return JSON.parse(r.getContentText() || '{}');
 }
 
+// Untuk memeriksa sambungan ke Google Books dari editor Apps Script (Jalankan › cekGoogleBooks).
+function cekGoogleBooks() {
+  var r = UrlFetchApp.fetch(urlCari_('intitle:Laut Bercerita', kunciBooks_()), { muteHttpExceptions: true });
+  Logger.log('Kode: ' + r.getResponseCode());
+  Logger.log(r.getContentText().slice(0, 1200));
+}
+
 function cariBuku_(judul, penulis) {
   if (!judul) throw new Error('judul_kosong');
   var key = kunciBooks_(), pn = penulisUtama_(penulis);
