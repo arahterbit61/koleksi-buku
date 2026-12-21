@@ -218,6 +218,7 @@ body[data-role=pemilik] .tamu-only,body[data-pv] .tamu-only{display:none!importa
 /* sampul buku */
 .cvw{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid var(--edge);border-radius:6px;font-weight:800}
 .cvw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card2)}
+.cvw img.lebar{object-position:100% 50%}
 .cv-s{width:36px;height:52px;font-size:15px;border-radius:5px}
 .cv-m{width:44px;height:64px;font-size:18px}
 .cv-l{width:150px;height:222px;font-size:56px;border-width:3px;border-radius:10px;box-shadow:0 5px 0 var(--edge)}
@@ -416,9 +417,9 @@ div.bk{cursor:pointer}
 <script src="../config.js"></script>
 <script>
 window.KOLEKSI_DEMO = {
-  b001: { cover: 'https://books.google.com/books/content?id=Eud3DwAAQBAJ&printsec=frontcover&img=1&zoom=1', gb: 'https://books.google.co.id/books?id=Eud3DwAAQBAJ',
+  b001: { cover: 'https://books.google.com/books/content?id=Eud3DwAAQBAJ&printsec=frontcover&img=1&zoom=1&fife=w400', gb: 'https://books.google.co.id/books?id=Eud3DwAAQBAJ',
     sinopsis: '(Contoh tata letak) Di bagian ini akan tampil sinopsis dari Google Books, dipotong sekitar tiga sampai empat kalimat supaya ringkas. Di bawahnya ada tautan untuk membaca selengkapnya di Google Books.' },
-  b031: { cover: 'https://books.google.com/books/content?id=e-ZDDwAAQBAJ&printsec=frontcover&img=1&zoom=1', gb: 'https://books.google.co.id/books?id=e-ZDDwAAQBAJ',
+  b031: { cover: 'https://books.google.com/books/content?id=e-ZDDwAAQBAJ&printsec=frontcover&img=1&zoom=1&fife=w400', gb: 'https://books.google.co.id/books?id=e-ZDDwAAQBAJ',
     sinopsis: '(Contoh tata letak) Di bagian ini akan tampil sinopsis dari Google Books, dipotong sekitar tiga sampai empat kalimat supaya ringkas. Di bawahnya ada tautan untuk membaca selengkapnya di Google Books.' }
 };
 </script>
@@ -702,6 +703,7 @@ $('tutup-detail').addEventListener('click', () => $('dlg-detail').close());
 $('dlg-detail').addEventListener('click', e => { if (e.target === $('dlg-detail')) $('dlg-detail').close(); });
 $('dd-ubah').addEventListener('click', () => { const b = S.books.find(x => x.id === S.detail); $('dlg-detail').close(); if (b) bukaForm(b); });
 document.addEventListener('error', e => { const im = e.target; if (im && im.tagName === 'IMG' && im.parentElement && im.parentElement.classList.contains('cvw')) im.remove(); }, true);
+document.addEventListener('load', e => { const im = e.target; if (im && im.tagName === 'IMG' && im.parentElement && im.parentElement.classList.contains('cvw') && im.naturalWidth > im.naturalHeight * 1.05) im.classList.add('lebar'); }, true);
 
 // ---------- formulir buku ----------
 function fillSeg() {
