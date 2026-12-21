@@ -1,5 +1,5 @@
 // Penyimpan offline untuk aplikasi Koleksi Buku.
-const VERSI = 'koleksi-buku-v2';
+const VERSI = 'koleksi-buku-v3';
 const simpan = (req, res) => { if (res && (res.ok || res.type === 'opaque')) { const c = res.clone(); caches.open(VERSI).then(x => x.put(req, c)); } return res; };
 const INTI = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 

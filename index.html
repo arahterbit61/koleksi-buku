@@ -122,7 +122,7 @@ table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;text-
 th,td{padding:12px;border-bottom:1.5px solid var(--line);vertical-align:middle}
 thead th{background:var(--thead);border-bottom:2.5px solid var(--edge)}
 tbody tr:last-child>*{border-bottom:0}
-body[data-role=pemilik] tbody tr{cursor:pointer}body[data-role=pemilik] tbody tr:hover>*{background:var(--thead)}
+tbody tr{cursor:pointer}tbody tr:hover>*{background:var(--thead)}
 td.no{color:var(--muted);font-variant-numeric:tabular-nums;padding-left:20px}
 .jd{font-weight:700;line-height:1.3}
 .tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:8px;background:var(--pinkbg);color:var(--pink);font-size:13px;font-weight:700}
@@ -133,7 +133,6 @@ td.no{color:var(--muted);font-variant-numeric:tabular-nums;padding-left:20px}
 .cards{display:none;list-style:none;margin:0;padding:0;flex-direction:column;gap:10px}
 .bk{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--edge);cursor:pointer;text-align:left}
 div.bk{cursor:default}
-.bk .bar2{flex:none;width:10px;align-self:stretch;border-radius:4px}
 .bk .t{flex:1}.bk .a{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more{margin-top:18px}
 .empty{padding:24px 20px;color:var(--muted)}
@@ -216,6 +215,58 @@ body[data-role=pemilik] .tamu-only,body[data-pv] .tamu-only{display:none!importa
 @media (max-width:640px){#dlg-masuk{height:fit-content;max-height:calc(100% - 24px);margin:auto;border:3px solid var(--edge);border-radius:22px;width:calc(100% - 24px)}#dlg-masuk form{height:auto}}
 .top{padding-top:env(safe-area-inset-top,0px)}
 .info .lnk{margin-left:8px;color:inherit}
+
+/* sampul buku */
+.cvw{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid var(--edge);border-radius:6px;font-weight:800}
+.cvw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card2)}
+.cvw img.lebar{object-position:100% 50%}
+.cv-s{width:36px;height:52px;font-size:15px;border-radius:5px}
+.cv-m{width:44px;height:64px;font-size:18px}
+.cv-l{width:150px;height:222px;font-size:56px;border-width:3px;border-radius:10px;box-shadow:0 5px 0 var(--edge)}
+.jdw{display:flex;align-items:center;gap:12px}
+.bk{align-items:center}
+div.bk{cursor:pointer}
+/* detail buku */
+#dlg-detail{width:min(640px,calc(100% - 32px))}
+.dd{position:relative;display:flex;flex-direction:column;max-height:inherit}
+.dd-x{position:absolute;top:10px;right:10px;z-index:1}
+.dd-atas{display:flex;gap:22px;padding:24px 56px 18px 24px;align-items:flex-start}
+.dd-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dd-info h2{font-size:26px;line-height:1.15;font-weight:800}
+.dd-pn{color:var(--sub);font-weight:600}
+.dd-pill{display:flex;flex-wrap:wrap;gap:8px}
+.dd-pj{color:var(--pink);font-weight:700;font-size:14px}
+.dd-sin{padding:0 24px 18px;overflow-y:auto}
+.dd-sin p#dd-sin{margin-top:6px;line-height:1.6;color:var(--ink)}
+.dd-sin p#dd-sin.kosong{color:var(--muted);font-style:italic}
+.dd-sin .note{margin-top:8px}
+@media (max-width:640px){
+ #dlg-detail{width:100%;max-width:100%}
+ #dlg-detail .dd{height:100%}
+ .dd-atas{flex-direction:column;align-items:center;text-align:center;padding:56px 20px 14px}
+ .dd-pill{justify-content:center}
+ .dd-sin{flex:1}
+}
+
+/* cover di formulir */
+.cv-f{display:flex;flex-direction:column;gap:10px}
+.cv-baris{display:flex;gap:14px;align-items:center}
+.cv-aksi{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cv-tombol{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.cv-aksi .hint{margin:0}
+.cv-hasil{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.cv-hasil[hidden]{display:none}
+.cv-pil{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:8px;border:2px solid var(--soft);border-radius:12px;background:var(--card2);color:var(--ink);cursor:pointer;font:inherit}
+.cv-pil:hover,.cv-pil:focus-visible{border-color:var(--edge)}
+.cv-p{width:72px;height:106px}
+.cv-pt{font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-pm{font-size:12px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-manual summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:14px}
+.cv-manual .inp{margin-top:8px}
+textarea.ta{min-height:110px;resize:vertical;padding-top:10px;padding-bottom:10px;line-height:1.5;font:inherit}
+.dd-sin p#dd-sin{white-space:pre-line}
+.dd-cek{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--ambg);color:var(--amink);font-weight:600;font-size:14px}
+.cekchip{background:var(--ambg)!important;color:var(--amink)!important}
 </style>
 <script>(function(){var m='light';try{m=localStorage.getItem('kb-tema')||'light'}catch(e){}if(!/^(light|dark|auto)$/.test(m))m='light';document.documentElement.setAttribute('data-mode',m)})();</script>
 </head>
@@ -246,7 +297,7 @@ body[data-role=pemilik] .tamu-only,body[data-pv] .tamu-only{display:none!importa
 
 <main id="atas">
 <p class="info" id="info" role="status"></p>
-<div class="pub own" id="pub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span id="pub-t">Kamu masuk sebagai pemilik.</span><button type="button" class="lnk" id="lihat-tamu">Lihat sebagai pengunjung</button><button type="button" class="lnk" id="keluar">Keluar</button></div>
+<div class="pub own" id="pub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span id="pub-t">Kamu masuk sebagai pemilik.</span><button type="button" class="lnk" id="cek-cover" hidden></button><button type="button" class="lnk" id="lihat-tamu">Lihat sebagai pengunjung</button><button type="button" class="lnk" id="keluar">Keluar</button></div>
 <div class="pv" role="status"><span>Ini tampilan untuk pengunjung. Peminjam dan catatan tidak terlihat oleh mereka.</span><button type="button" class="btn2 sm" id="pv-x">Kembali ke mode pemilik</button></div>
 
 <section class="card hero dash" aria-labelledby="h-hero">
@@ -341,6 +392,19 @@ body[data-role=pemilik] .tamu-only,body[data-pv] .tamu-only{display:none!importa
   <fieldset class="seg" id="f-kat"><legend>Kategori</legend></fieldset>
   <div id="katbaru-w" hidden><label for="f-katbaru" class="fl">Nama kategori baru</label><input id="f-katbaru" class="inp" autocomplete="off"></div>
   <div><fieldset class="seg" id="f-st2"><legend>Status baca</legend></fieldset><p class="hint" id="st-hint"></p></div>
+  <div class="cv-f" role="group" aria-labelledby="cv-lbl">
+   <span class="fl" id="cv-lbl">Cover</span>
+   <div class="cv-baris">
+    <span id="cv-pra"></span>
+    <div class="cv-aksi">
+     <div class="cv-tombol"><button type="button" class="btn2 sm" id="cv-cari">Cari di Google Books</button><button type="button" class="lnk" id="cv-hapus" hidden>Hapus cover</button></div>
+     <p class="hint" id="cv-ket" role="status"></p>
+    </div>
+   </div>
+   <div class="cv-hasil" id="cv-hasil" hidden></div>
+   <details class="cv-manual" id="cv-manual"><summary>Tempel link gambar sendiri</summary><input id="f-cover" class="inp" type="url" inputmode="url" placeholder="https://…" autocomplete="off" aria-label="Link gambar cover"></details>
+  </div>
+  <div><label for="f-sin" class="fl">Sinopsis</label><textarea id="f-sin" class="inp ta" rows="5" maxlength="3000" placeholder="Tulis ringkasan isi buku dengan kata-katamu sendiri"></textarea></div>
   <div class="two-f">
    <div><label for="f-pinjam" class="fl">Dipinjam oleh</label><input id="f-pinjam" class="inp" placeholder="Kosongkan jika ada di rak" autocomplete="off"></div>
    <div id="tgl-w"><label for="f-tgl" class="fl">Tanggal pinjam</label><input id="f-tgl" class="inp" type="date"></div>
@@ -363,6 +427,23 @@ body[data-role=pemilik] .tamu-only,body[data-pv] .tamu-only{display:none!importa
  </div>
  <div class="df"><button type="button" class="btn2" id="batal-masuk" style="margin-left:auto">Batal</button><button type="submit" class="btn" id="masuk">Masuk</button></div>
 </form>
+</dialog>
+
+<dialog id="dlg-detail" aria-labelledby="dd-judul">
+ <div class="dd">
+  <button type="button" class="x dd-x" id="tutup-detail" aria-label="Tutup"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="dd-atas">
+   <div id="dd-cv"></div>
+   <div class="dd-info">
+    <h2 id="dd-judul"></h2>
+    <p id="dd-penulis" class="dd-pn"></p>
+    <div id="dd-pill" class="dd-pill"></div>
+    <p id="dd-pinjam" class="dd-pj" hidden></p>
+   </div>
+  </div>
+  <section class="dd-sin" aria-labelledby="dd-sin-h"><h3 id="dd-sin-h" class="lbl">Sinopsis</h3><p id="dd-sin"></p><p id="dd-cek" class="dd-cek own" hidden></p></section>
+  <div class="df"><a id="dd-gb" class="lnk" target="_blank" rel="noopener noreferrer" hidden>Lihat di Google Books</a><button type="button" class="btn own" id="dd-ubah" style="margin-left:auto">Ubah buku</button></div>
+ </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-u" hidden>Urungkan</button></div>
@@ -398,7 +479,11 @@ const ST = [
 const stOf = v => ST.find(s => s.v === v) || { v, l: v || 'Tanpa status', c: '#D9DCE6', i: '#1C2452', k: '?', h: '' };
 const KC = { 'Novel': ['#C9306A', '#FFFFFF', 'NV'], 'Self Improvement': ['#F2994A', '#1C2452', 'SI'], 'Edukasi': ['#3FB6DA', '#1C2452', 'ED'] };
 const PAL = ['#7FCB8F', '#FFD45C', '#B9A0EC', '#F0B8B0', '#9FD8E8'];
-const pubOf = b => ({ id: String(b.id), no: b.no ?? '', judul: String(b.judul || ''), penulis: String(b.penulis || ''), kategori: String(b.kategori || ''), status: String(b.status || '') });
+const amanUrl = u => { u = String(u || '').trim(); return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ''; };
+const pubOf = b => ({ id: String(b.id), no: b.no ?? '', judul: String(b.judul || ''), penulis: String(b.penulis || ''), kategori: String(b.kategori || ''), status: String(b.status || ''),
+  cover: amanUrl(b.cover), sinopsis: String(b.sinopsis || ''), gb: amanUrl(b.gb) });
+const sampul = (b, cls) => { const [kc, ink] = katOf(b.kategori || 'Tanpa kategori'), u = amanUrl(b.cover), h = (rapi(b.judul).match(/\p{L}|\d/u) || ['?'])[0].toUpperCase();
+  return `<span class="cvw ${cls}" aria-hidden="true" style="background:${kc};color:${ink}"><b>${esc(h)}</b>${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
 
 // ---------- penyimpanan lokal (aman kalau diblokir) ----------
 const ls = {
@@ -410,7 +495,7 @@ const K_KUNCI = 'kb-kunci', K_PUB = 'kb-katalog', K_SEMUA = 'kb-semua', K_TEMA =
 const bacaCache = k => { try { const d = JSON.parse(ls.get(k) || 'null'); return d && Array.isArray(d.buku) ? d : null; } catch (x) { return null; } };
 
 const S = { books: [], loaded: false, role: 'tamu', pv: false, kunci: ls.get(K_KUNCI) || '', waktu: '', ambilTerakhir: 0, sibuk: false,
-  q: '', kat: '', st: '', urut: 'no', batas: 30, edit: null, hapusSiap: false };
+  q: '', kat: '', st: '', urut: 'no', batas: 30, edit: null, hapusSiap: false, cek: false, fc: { cover: '', gb: '', cekCover: '' } };
 const own = () => S.role === 'pemilik' && !S.pv;
 const B = () => (S.pv ? S.books.map(pubOf) : S.books);
 
@@ -457,9 +542,10 @@ function info(t, ulang) {
   if (t && ulang) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = 'Coba lagi'; b.addEventListener('click', () => ambil(true)); $('info').appendChild(b); }
 }
 
+const perluCek = b => !b.cover || b.cekCover === 'Ragu' || b.cekCover === 'Tidak ketemu';
 function cocok(b) {
   const q = norm(S.q);
-  return (!S.kat || (b.kategori || 'Tanpa kategori') === S.kat) && (!S.st || b.status === S.st) &&
+  return (!S.cek || perluCek(b)) && (!S.kat || (b.kategori || 'Tanpa kategori') === S.kat) && (!S.st || b.status === S.st) &&
     (!q || norm(b.judul + ' ' + b.penulis + ' ' + rapi(b.judul) + ' ' + penulisOf(b.penulis) + ' ' + (b.dipinjam || '')).includes(q));
 }
 function urut(L) {
@@ -493,24 +579,30 @@ function render() {
 function renderList() {
   const all = B(), L = urut(all.filter(cocok)), T = L.slice(0, S.batas), o = own();
   $('n-daftar').textContent = all.length;
-  $('chips').innerHTML = [['', 'Semua', all.length], ...kats().map(k => [k, k, all.filter(b => (b.kategori || 'Tanpa kategori') === k).length])]
+  $('chips').innerHTML = (S.cek && o ? `<button type="button" class="chip cekchip" aria-pressed="true" data-act="cek-off">Cover perlu dicek ✕</button>` : '') +
+    [['', 'Semua', all.length], ...kats().map(k => [k, k, all.filter(b => (b.kategori || 'Tanpa kategori') === k).length])]
     .map(([v, l, c]) => `<button type="button" class="chip" aria-pressed="${S.kat === v}" data-act="kat" data-k="${esc(v)}">${esc(l)} ${c}</button>`).join('');
+  const nCek = o ? all.filter(perluCek).length : 0;
+  $('cek-cover').hidden = !nCek; $('cek-cover').textContent = `${nCek} cover perlu dicek`;
+  if (!o) S.cek = false;
   $('f-st').value = S.st; $('urut').value = S.urut;
   $('cnt').textContent = S.loaded ? `${T.length} dari ${L.length} buku` : '';
   const tanpaPenulis = o ? 'Penulis belum diisi' : '–';
   $('tb').innerHTML = T.map(b => { const s = stOf(b.status), [kc] = katOf(b.kategori || 'Tanpa kategori'), pn = penulisOf(b.penulis);
-    const jd = o ? `<button type="button" class="rowbtn jd" data-act="edit" data-id="${esc(b.id)}">${esc(rapi(b.judul))}</button>` : `<span class="jd">${esc(rapi(b.judul))}</span>`;
-    return `<tr${o ? ` data-act="edit" data-id="${esc(b.id)}"` : ''}><td class="no">${esc(b.no ?? '')}</td><th scope="row">${jd}${o && b.dipinjam ? `<br><span class="tag">Dipinjam ${esc(b.dipinjam)}</span>` : ''}</th>
+    const jd = `<button type="button" class="rowbtn jd" data-act="lihat" data-id="${esc(b.id)}">${esc(rapi(b.judul))}</button>`;
+    return `<tr data-act="lihat" data-id="${esc(b.id)}"><td class="no">${esc(b.no ?? '')}</td><th scope="row"><span class="jdw">${sampul(b, 'cv-s')}<span>${jd}${o && b.dipinjam ? `<br><span class="tag">Dipinjam ${esc(b.dipinjam)}</span>` : ''}</span></span></th>
     <td style="color:${pn || !o ? 'var(--muted)' : 'var(--pink)'}">${esc(pn || tanpaPenulis)}</td><td><span class="kt"><span class="dot" style="background:${kc}"></span>${esc(b.kategori || 'Tanpa kategori')}</span></td>
     <td style="padding-right:20px"><span class="sp" style="background:${s.c};color:${s.i}">${esc(s.v || s.l)}</span></td></tr>`; }).join('');
   $('cards').innerHTML = T.map(b => { const s = stOf(b.status), [kc] = katOf(b.kategori || 'Tanpa kategori'), pn = penulisOf(b.penulis);
-    const isi = `<span class="bar2" style="background:${kc}"></span><span class="t"><span class="jd" style="display:block">${esc(rapi(b.judul))}</span><span class="a">${esc(pn || tanpaPenulis)}${o && b.dipinjam ? ' · dipinjam ' + esc(b.dipinjam) : ''}</span></span><span class="sp" style="flex:none;font-size:13px;padding:3px 10px;background:${s.c};color:${s.i}">${esc(s.l)}</span>`;
-    return o ? `<li><button type="button" class="bk" data-act="edit" data-id="${esc(b.id)}">${isi}</button></li>` : `<li><div class="bk">${isi}</div></li>`; }).join('');
+    const isi = `${sampul(b, 'cv-m')}<span class="t"><span class="jd" style="display:block">${esc(rapi(b.judul))}</span><span class="a">${esc(pn || tanpaPenulis)}${o && b.dipinjam ? ' · dipinjam ' + esc(b.dipinjam) : ''}</span></span><span class="sp" style="flex:none;font-size:13px;padding:3px 10px;background:${s.c};color:${s.i}">${esc(s.l)}</span>`;
+    return `<li><button type="button" class="bk" data-act="lihat" data-id="${esc(b.id)}">${isi}</button></li>`; }).join('');
   const msg = !S.loaded ? 'Memuat koleksi…' : !all.length ? (o ? 'Belum ada buku. Tekan Tambah buku untuk mulai.' : 'Belum ada buku di koleksi ini.') : !L.length ? 'Tidak ada buku yang cocok. Coba kata lain atau pilih Semua.' : '';
   for (const id of ['kosong', 'kosong2']) { $(id).textContent = msg; $(id).hidden = !msg; }
   const sisa = L.length - T.length; $('more').hidden = sisa <= 0; $('more').textContent = `Tampilkan ${sisa} buku lainnya`;
   S.rows = L;
+  requestAnimationFrame(tandaiLebar);
 }
+function tandaiLebar() { document.querySelectorAll('.cvw img').forEach(im => { if (im.complete && im.naturalWidth > im.naturalHeight * 1.05) im.classList.add('lebar'); }); }
 
 function renderPinjam() {
   if (!own()) { $('pj').innerHTML = ''; return; }
@@ -623,6 +715,73 @@ $('keluar').addEventListener('click', () => keluar(false));
 $('lihat-tamu').addEventListener('click', () => { S.pv = true; applyRole(); scrollTo(0, 0); });
 $('pv-x').addEventListener('click', () => { S.pv = false; applyRole(); scrollTo(0, 0); });
 
+// ---------- detail buku ----------
+const potong = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const c = s.slice(0, n); const i = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? ')); return (i > n * 0.5 ? c.slice(0, i + 1) : c.replace(/\s+\S*$/, '')) + ' …'; };
+function bukaDetail(b) {
+  S.detail = b.id;
+  const s = stOf(b.status), [kc, ink] = katOf(b.kategori || 'Tanpa kategori');
+  $('dd-cv').innerHTML = sampul(b, 'cv-l');
+  $('dd-judul').textContent = rapi(b.judul);
+  $('dd-penulis').textContent = String(b.penulis || '').split('\n').map(rapi).filter(Boolean).join(', ') || 'Penulis belum diisi';
+  $('dd-pill').innerHTML = `<span class="sp" style="background:${kc};color:${ink}">${esc(b.kategori || 'Tanpa kategori')}</span><span class="sp" style="background:${s.c};color:${s.i}">${esc(s.l)}</span>`;
+  $('dd-pinjam').textContent = own() && b.dipinjam ? `Sedang dipinjam ${b.dipinjam}${b.tglPinjam ? ' sejak ' + tglTampil(b.tglPinjam) : ''}` : '';
+  $('dd-pinjam').hidden = !$('dd-pinjam').textContent;
+  $('dd-sin').textContent = b.sinopsis ? String(b.sinopsis).trim() : 'Sinopsis belum ditulis.';
+  $('dd-sin').classList.toggle('kosong', !b.sinopsis);
+  const gb = amanUrl(b.gb); $('dd-gb').hidden = !gb; if (gb) $('dd-gb').href = gb;
+  const cekTeks = own() ? (b.cekCover === 'Ragu' ? 'Cover ini dipasang otomatis dan mungkin edisi lain. Cek, lalu ganti lewat Ubah buku kalau keliru.' : !b.cover ? 'Cover belum ada. Tekan Ubah buku untuk mencarinya.' : '') : '';
+  $('dd-cek').textContent = cekTeks; $('dd-cek').hidden = !cekTeks;
+  $('dlg-detail').showModal();
+  requestAnimationFrame(tandaiLebar);
+}
+$('tutup-detail').addEventListener('click', () => $('dlg-detail').close());
+$('dlg-detail').addEventListener('click', e => { if (e.target === $('dlg-detail')) $('dlg-detail').close(); });
+$('dd-ubah').addEventListener('click', () => { const b = S.books.find(x => x.id === S.detail); $('dlg-detail').close(); if (b) bukaForm(b); });
+document.addEventListener('error', e => { const im = e.target; if (im && im.tagName === 'IMG' && im.parentElement && im.parentElement.classList.contains('cvw')) im.remove(); }, true);
+document.addEventListener('load', e => { const im = e.target; if (im && im.tagName === 'IMG' && im.parentElement && im.parentElement.classList.contains('cvw') && im.naturalWidth > im.naturalHeight * 1.05) im.classList.add('lebar'); }, true);
+
+// ---------- cover di formulir ----------
+const KET = { OK: 'Dipasang otomatis dari Google Books.', Ragu: 'Dipasang otomatis, tapi mungkin edisi lain. Cek apakah sudah benar.',
+  'Tidak ketemu': 'Belum ketemu otomatis. Coba cari lagi, atau tempel link gambar sendiri.', Dipilih: 'Dipilih dari Google Books.', Manual: 'Memakai link gambar sendiri.' };
+function tampilCover() {
+  const kv = ($('frm').querySelector('input[name=kat]:checked') || {}).value;
+  const kat = kv === '__baru' ? $('f-katbaru').value : kv;
+  $('cv-pra').innerHTML = sampul({ judul: $('f-judul').value || '?', kategori: kat || 'Tanpa kategori', cover: S.fc.cover }, 'cv-m');
+  $('cv-hapus').hidden = !S.fc.cover;
+  $('cv-ket').textContent = S.fc.cover ? (KET[S.fc.cekCover] || '') : (S.fc.cekCover === 'Tidak ketemu' ? KET['Tidak ketemu'] : 'Belum ada cover.');
+}
+$('cv-cari').addEventListener('click', async () => {
+  const judul = $('f-judul').value.trim();
+  if (!judul) { $('cv-ket').textContent = 'Isi judul dulu, baru cari cover.'; return $('f-judul').focus(); }
+  const btn = $('cv-cari'); btn.disabled = true; btn.textContent = 'Mencari…'; $('cv-hasil').hidden = true;
+  try {
+    const j = await kirim('cariCover', { judul, penulis: $('f-penulis').value.trim() });
+    const L = (j.hasil || []).filter(x => amanUrl(x.cover));
+    if (!L.length) { $('cv-ket').textContent = 'Tidak ada hasil di Google Books. Coba ubah judul, atau tempel link gambar sendiri.'; return; }
+    $('cv-hasil').innerHTML = '<p class="hint" style="grid-column:1/-1;margin:0">Pilih cover yang sesuai:</p>' + L.map((x, i) => `<button type="button" class="cv-pil" data-i="${i}"><span class="cvw cv-p"><img src="${esc(amanUrl(x.cover))}" alt="" referrerpolicy="no-referrer"></span><span class="cv-pt">${esc(x.judul)}</span><span class="cv-pm">${esc([x.penulis, x.terbit].filter(Boolean).join(' · '))}</span></button>`).join('');
+    $('cv-hasil').hidden = false; S.cvL = L;
+  } catch (x) { $('cv-ket').textContent = x.code === 'kunci_books_belum_ada' ? 'Kunci Google Books belum diatur di Apps Script.' : pesanGalat(x); }
+  finally { btn.disabled = false; btn.textContent = 'Cari di Google Books'; }
+});
+$('cv-hasil').addEventListener('click', e => {
+  const t = e.target.closest('.cv-pil'); if (!t) return;
+  const x = (S.cvL || [])[+t.dataset.i]; if (!x) return;
+  S.fc = { cover: amanUrl(x.cover), gb: amanUrl(x.gb), cekCover: 'Dipilih' };
+  $('cv-hasil').hidden = true; $('f-cover').value = ''; tampilCover();
+});
+$('cv-hapus').addEventListener('click', () => { S.fc = { cover: '', gb: '', cekCover: '' }; $('f-cover').value = ''; tampilCover(); });
+$('f-cover').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  if (!v) { if (S.fc.cekCover === 'Manual') S.fc = { cover: '', gb: S.fc.gb, cekCover: '' }; return tampilCover(); }
+  const u = amanUrl(v);
+  if (u) { S.fc = { cover: u, gb: S.fc.gb, cekCover: 'Manual' }; tampilCover(); }
+  else $('cv-ket').textContent = 'Link harus diawali https://';
+});
+$('f-judul').addEventListener('input', () => { if (!S.fc.cover) tampilCover(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('#cek-cover')) { S.cek = true; S.kat = ''; S.st = ''; S.batas = 999; renderList(); keDaftar(); }
+});
+
 // ---------- formulir buku ----------
 function fillSeg() {
   const K = [...new Set([...Object.keys(KC), ...kats().filter(k => k !== 'Tanpa kategori')])];
@@ -648,6 +807,10 @@ function bukaForm(b, opt) {
   const kr = $('frm').querySelector(`input[name=kat][value="${CSS.escape(kat)}"]`); if (kr) kr.checked = true; else { const r = $('frm').querySelector('input[name=kat][value="__baru"]'); r.checked = true; $('f-katbaru').value = kat; }
   const sr = $('frm').querySelector(`input[name=status][value="${CSS.escape(b ? b.status || 'Belum' : 'Belum')}"]`); if (sr) sr.checked = true;
   $('f-pinjam').value = b ? b.dipinjam || '' : ''; $('f-tgl').value = b ? b.tglPinjam || '' : ''; $('f-cat').value = b ? b.catatan || '' : '';
+  $('f-sin').value = b ? b.sinopsis || '' : '';
+  S.fc = { cover: b ? amanUrl(b.cover) : '', gb: b ? amanUrl(b.gb) : '', cekCover: b ? b.cekCover || '' : '' };
+  $('f-cover').value = S.fc.cekCover === 'Manual' ? S.fc.cover : ''; $('cv-manual').open = false;
+  $('cv-hasil').hidden = true; $('cv-hasil').innerHTML = ''; tampilCover();
   $('hapus').hidden = !b; $('hapus').textContent = 'Hapus buku'; $('f-err').hidden = true;
   syncForm(); $('dlg').showModal();
   setTimeout(() => { (opt.fokus && $(opt.fokus) && !$(opt.fokus).closest('[hidden]') ? $(opt.fokus) : $('f-judul')).focus(); }, 30);
@@ -673,7 +836,8 @@ $('frm').addEventListener('submit', async e => {
   else if (lama && penulis === rapi(lama.penulis)) penulis = lama.penulis;
   const data = { id: lama ? lama.id : '', judul: lama && judul === rapi(lama.judul) ? lama.judul : judul, penulis, kategori: kat,
     status: ($('frm').querySelector('input[name=status]:checked') || {}).value || 'Belum',
-    dipinjam: pinjam, tglPinjam: pinjam ? ($('f-tgl').value || today()) : '', catatan: $('f-cat').value.trim() };
+    dipinjam: pinjam, tglPinjam: pinjam ? ($('f-tgl').value || today()) : '', catatan: $('f-cat').value.trim(),
+    sinopsis: $('f-sin').value.trim(), cover: S.fc.cover, gb: S.fc.gb, cekCover: S.fc.cekCover };
   const btn = $('simpan'); btn.disabled = true; btn.textContent = 'Menyimpan…'; $('f-err').hidden = true;
   try { const j = await kirim('simpan', { buku: data }); pasang(j.buku); tutup(); toast(lama ? 'Perubahan disimpan.' : 'Buku ditambahkan.'); }
   catch (x) { if (x.code === 'kunci_salah') { tutup(); keluar(true); toast(PESAN.kunci_salah + ' Masuk ulang sebagai pemilik.'); } else err(pesanGalat(x)); }
@@ -697,7 +861,9 @@ document.addEventListener('click', async e => {
   if (t.dataset.go) { setView(t.dataset.go); return scrollTo(0, 0); }
   const a = t.dataset.act;
   if (a === 'edit') { e.stopPropagation(); const b = S.books.find(x => x.id === t.dataset.id); if (b) bukaForm(b, { fokus: t.dataset.fokus }); }
+  else if (a === 'lihat') { e.stopPropagation(); const b = B().find(x => x.id === t.dataset.id); if (b) bukaDetail(b); }
   else if (a === 'kat') { S.kat = t.dataset.k; S.batas = 30; renderList(); }
+  else if (a === 'cek-off') { S.cek = false; S.batas = 30; renderList(); }
   else if (a === 'lihat-kat') { S.kat = t.dataset.k; S.st = ''; S.batas = 30; renderList(); keDaftar(); }
   else if (a === 'tambah-kat') bukaForm(null, { kat: t.dataset.k });
   else if (a === 'lihat-st') { S.st = S.st === t.dataset.s && !mobile() ? '' : t.dataset.s; S.kat = ''; S.batas = 30; renderList(); keDaftar(); }
