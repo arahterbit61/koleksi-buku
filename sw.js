@@ -1,5 +1,5 @@
 // Penyimpan offline untuk aplikasi Koleksi Buku.
-const VERSI = 'koleksi-buku-v1';
+const VERSI = 'koleksi-buku-v2';
 const simpan = (req, res) => { if (res && (res.ok || res.type === 'opaque')) { const c = res.clone(); caches.open(VERSI).then(x => x.put(req, c)); } return res; };
 const INTI = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     // Halaman dan config.js: ambil yang terbaru dulu, pakai simpanan kalau offline.
     if (req.mode === 'navigate' || url.pathname.endsWith('/config.js') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
-      e.respondWith(fetch(req).then(r => simpan(req, r))
+      e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => simpan(req, r))
         .catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
       return;
     }
