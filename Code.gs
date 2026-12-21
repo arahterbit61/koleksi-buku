@@ -320,7 +320,8 @@ function nilaiKandidat_(it, judul, penulis) {
   if (j1 && (j1 === j2 || j1 === j3)) sJ = 3;
   else if (j1 && j2 && j2.indexOf(j1 + ' ') === 0) sJ = 2.5;          // judul mereka = judul kita + anak judul
   else if (j1 && j2 && j2.indexOf(' ' + j1 + ' ') >= 0) sJ = 2;         // judul kita utuh di dalam judul mereka
-  else if (j1 && j2 && (j1.indexOf(j2) >= 0 || j2.indexOf(j1) >= 0)) sJ = 1; // judul mereka lebih pendek: bisa buku lain
+  else if (j1 && j2 && j2.indexOf(j1) >= 0) sJ = 1;                    // mirip, misalnya beda bentuk jamak
+  else if (j1 && j2 && j1.indexOf(j2) >= 0) sJ = 0.5;                   // judul mereka lebih pendek: hampir pasti buku lain
   else {
     var t1 = j1.split(' ').filter(function (w) { return w.length > 2; });
     var t2 = ' ' + j3 + ' ';
