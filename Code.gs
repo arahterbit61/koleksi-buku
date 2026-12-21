@@ -375,10 +375,12 @@ function cekGoogleBooks() {
 function cariBuku_(judul, penulis) {
   if (!judul) throw new Error('judul_kosong');
   var key = kunciBooks_(), pn = penulisUtama_(penulis);
-  var j = ambilJson_(urlCari_('intitle:' + judul + (pn ? ' inauthor:' + pn : ''), key));
+  var bersih = function (t) { return String(t || '').replace(/\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N}\s']/gu, ' ').replace(/\s+/g, ' ').trim(); };
+  var qj = bersih(judul), qp = bersih(pn);
+  var j = ambilJson_(urlCari_('intitle:' + qj + (qp ? ' inauthor:' + qp : ''), key));
   var L = urutKandidat_(j.items, judul, penulis);
   if (!L.length || !L[0].cover) {
-    var j2 = ambilJson_(urlCari_(judul + (pn ? ' ' + pn : ''), key));
+    var j2 = ambilJson_(urlCari_(qj + (qp ? ' ' + qp : ''), key));
     L = L.concat(urutKandidat_(j2.items, judul, penulis));
     var lihat = {};
     L = L.filter(function (x) { if (lihat[x.id]) return false; lihat[x.id] = true; return true; }).sort(function (a, b) { return b.skor - a.skor; });
@@ -416,9 +418,13 @@ function periksaUlangCover() {
       var k = nilaiKandidat_(it, b.judul, b.penulis), n = nilaiHasil_([k]);
       var baru = {};
       Object.keys(b).forEach(function (x) { baru[x] = b[x]; });
-      if (n.status === b.cekCover) return;
-      if (n.status === 'Tidak ketemu') { baru.cover = ''; baru.gb = ''; baru.cekCover = ''; }
-      else baru.cekCover = n.status;
+      if (n.status !== 'OK') {                       // coba cari ulang dengan aturan terbaru
+        var n2 = nilaiHasil_(cariBuku_(b.judul, b.penulis));
+        if (n2.status === 'OK' || (n2.status === 'Ragu' && n.status === 'Tidak ketemu')) { n = n2; k = n2.pilih; }
+      }
+      if (n.status === b.cekCover && (!n.pilih || n.pilih.id === id)) return;
+      if (n.status === 'Tidak ketemu') { baru.cover = ''; baru.gb = ''; baru.cekCover = 'Tidak ketemu'; }
+      else { baru.cekCover = n.status; baru.cover = n.pilih.cover; baru.gb = n.pilih.gb; }
       tulis_(d, b, baru);
       catatan.push(b.no + '. ' + b.judul + ' → ' + (baru.cekCover || 'dihapus, cari ulang') + ' (Google: ' + k.judul + ' / ' + k.penulis + ')');
       Utilities.sleep(120);
