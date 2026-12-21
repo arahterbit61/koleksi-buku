@@ -307,7 +307,7 @@ function penulisUtama_(p) {
 }
 
 function urlCari_(q, key) {
-  return 'https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(q) + '&maxResults=10&printType=books&key=' + encodeURIComponent(key);
+  return 'https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(q) + '&maxResults=10&printType=books&country=ID&key=' + encodeURIComponent(key);
 }
 
 function sampulUrl_(id) { return 'https://books.google.com/books/content?id=' + encodeURIComponent(id) + '&printsec=frontcover&img=1&zoom=1&fife=w400'; }
@@ -355,7 +355,11 @@ function ambilJson_(url) {
   var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
   var kode = r.getResponseCode();
   if (kode === 429) throw new Error('kuota_books_habis');
-  if (kode === 400 || kode === 403) throw new Error('kunci_books_salah');
+  if (kode === 400 || kode === 403) {
+    var alasan = '';
+    try { alasan = JSON.parse(r.getContentText()).error.errors[0].reason; } catch (x) { alasan = ''; }
+    throw new Error(/key|Key|forbidden|accessNotConfigured/.test(alasan) || !alasan ? 'kunci_books_salah' : 'books_gagal');
+  }
   if (kode !== 200) throw new Error('books_gagal');
   return JSON.parse(r.getContentText() || '{}');
 }
