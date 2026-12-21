@@ -6,6 +6,8 @@
  *   2. Muat ulang Google Sheet. Muncul menu "Koleksi Buku".
  *   3. Jalankan "1. Siapkan data", lalu "2. Atur kunci pemilik".
  *   4. Deploy › New deployment › Web app (Execute as: Me, Who has access: Anyone).
+ *   5. (Opsional) Simpan kunci Google Books API di Project Settings › Script Properties
+ *      dengan nama BOOKS_KEY, lalu jalankan menu "3. Cari cover otomatis".
  *
  * Sheet1 tidak pernah diubah. Semua data aplikasi ada di tab "Koleksi".
  * Pengunjung hanya menerima judul, penulis, kategori dan status baca.
@@ -15,19 +17,23 @@ var TAB = 'Koleksi';
 var SUMBER = 'Sheet1';
 var KOLOM = {
   id: 'id', no: 'No', judul: 'Judul Buku', penulis: 'Penulis', kategori: 'Kategori', status: 'Status Baca',
-  dipinjam: 'Dipinjam', tglPinjam: 'Tanggal Pinjam', catatan: 'Catatan', dibuat: 'Dibuat', diubah: 'Diubah'
+  dipinjam: 'Dipinjam', tglPinjam: 'Tanggal Pinjam', catatan: 'Catatan', dibuat: 'Dibuat', diubah: 'Diubah',
+  cover: 'Cover', gb: 'Google Books', sinopsis: 'Sinopsis', cekCover: 'Cek Cover'
 };
-var PUBLIK = ['id', 'no', 'judul', 'penulis', 'kategori', 'status'];
+var KOLOM_BARU = ['cover', 'gb', 'sinopsis', 'cekCover'];
+var PUBLIK = ['id', 'no', 'judul', 'penulis', 'kategori', 'status', 'cover', 'gb', 'sinopsis'];
+var CEK = ['OK', 'Ragu', 'Tidak ketemu', 'Dipilih', 'Manual'];
 var STATUS = ['Selesai', 'Sedang', 'Sebagian', 'Belum'];
-var BATAS = { judul: 300, penulis: 500, kategori: 80, dipinjam: 120, catatan: 500 };
+var BATAS = { judul: 300, penulis: 500, kategori: 80, dipinjam: 120, catatan: 500, sinopsis: 3000, url: 500 };
 var MAKS_GAGAL = 20;          // salah kunci sebanyak ini dalam 10 menit → penyimpanan dikunci sementara
-var CACHE_KATALOG = 'katalog-v1';
+var CACHE_KATALOG = 'katalog-v2';
 
 // ---------- menu di Google Sheet ----------
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Koleksi Buku')
     .addItem('1. Siapkan data', 'siapkanData')
     .addItem('2. Atur kunci pemilik', 'aturKunci')
+    .addItem('3. Cari cover otomatis (Google Books)', 'isiCoverOtomatis')
     .addToUi();
 }
 
@@ -66,7 +72,7 @@ function siapkanData() {
     dipakai[id] = true;
     var st = ambil(row, 'status');
     out.push([id, no, judul, ambil(row, 'penulis'), ambil(row, 'kategori'), STATUS.indexOf(st) >= 0 ? st : (st || 'Belum'),
-      ambil(row, 'dipinjam'), ambil(row, 'tglPinjam'), ambil(row, 'catatan'), now, now].map(aman_));
+      ambil(row, 'dipinjam'), ambil(row, 'tglPinjam'), ambil(row, 'catatan'), now, now, '', '', '', ''].map(aman_));
   }
   var sh = ss.insertSheet(TAB);
   var judulKolom = Object.keys(KOLOM).map(function (k) { return KOLOM[k]; });
@@ -125,6 +131,7 @@ function doPost(e) {
       case 'simpan': return jawab_({ ok: true, buku: denganKunci_(function () { return simpan_(req.buku); }) });
       case 'ubah': return jawab_({ ok: true, buku: denganKunci_(function () { return ubah_(req.id, req.data); }) });
       case 'hapus': return jawab_({ ok: true, buku: denganKunci_(function () { return hapus_(req.id); }) });
+      case 'cariCover': return jawab_({ ok: true, hasil: cariBuku_(teks_(req.judul, BATAS.judul), teks_(req.penulis, BATAS.penulis)) });
       default: return jawab_({ ok: false, galat: 'aksi_tidak_dikenal' });
     }
   } catch (x) {
@@ -170,8 +177,13 @@ function simpan_(b) {
     tglPinjam: tanggal_(b.tglPinjam),
     catatan: teks_(b.catatan, BATAS.catatan),
     dibuat: lama ? lama.dibuat : (iso_(b.dibuat) || now),
-    diubah: now
+    diubah: now,
+    cover: 'cover' in b ? url_(b.cover) : (lama ? lama.cover : ''),
+    gb: 'gb' in b ? url_(b.gb) : (lama ? lama.gb : ''),
+    sinopsis: 'sinopsis' in b ? teks_(b.sinopsis, BATAS.sinopsis) : (lama ? lama.sinopsis : ''),
+    cekCover: CEK.indexOf(b.cekCover) >= 0 ? b.cekCover : (lama ? lama.cekCover : '')
   };
+  if (!baru.cover) baru.cekCover = baru.cekCover === 'Tidak ketemu' ? 'Tidak ketemu' : '';
   if (!baru.dipinjam) baru.tglPinjam = '';
   tulis_(d, lama, baru);
   return bersih_(baru);
@@ -220,6 +232,14 @@ function baca_() {
   if (!sh) throw new Error('belum_disiapkan');
   var v = sh.getDataRange().getValues();
   var head = (v[0] || []).map(function (x) { return String(x).trim(); });
+  var kurang = KOLOM_BARU.filter(function (k) { return head.indexOf(KOLOM[k]) < 0; });
+  if (kurang.length) {
+    var mulai = head.length + 1;
+    sh.getRange(1, mulai, Math.max(sh.getLastRow(), 2), kurang.length).setNumberFormat('@');
+    sh.getRange(1, mulai, 1, kurang.length).setValues([kurang.map(function (k) { return KOLOM[k]; })]).setFontWeight('bold');
+    v = sh.getDataRange().getValues();
+    head = (v[0] || []).map(function (x) { return String(x).trim(); });
+  }
   var idx = {};
   Object.keys(KOLOM).forEach(function (k) { idx[k] = head.indexOf(KOLOM[k]); });
   if (idx.id < 0 || idx.judul < 0) throw new Error('kolom_hilang');
@@ -266,6 +286,127 @@ function bersih_(b) {
   return o;
 }
 
+// ---------- cover dari Google Books ----------
+function kunciBooks_() {
+  var k = PropertiesService.getScriptProperties().getProperty('BOOKS_KEY');
+  if (!k) throw new Error('kunci_books_belum_ada');
+  return String(k).trim();
+}
+
+function rapiCari_(s) {
+  return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' dan ').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function penulisUtama_(p) {
+  var s = String(p || '').split('\n')[0].split('|')[0];
+  s = s.split(',')[0];                                            // buang gelar di belakang koma
+  s = s.replace(/\b(prof|dr|drs|ir|hj|h)\.\s*/gi, ' ');           // buang gelar di depan
+  s = s.split(/\s*&\s*|\s+dan\s+/i)[0];
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function urlCari_(q, key) {
+  return 'https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(q) + '&maxResults=10&printType=books&key=' + encodeURIComponent(key);
+}
+
+function sampulUrl_(id) { return 'https://books.google.com/books/content?id=' + encodeURIComponent(id) + '&printsec=frontcover&img=1&zoom=1&fife=w400'; }
+
+function nilaiKandidat_(it, judul, penulis) {
+  var vi = it.volumeInfo || {};
+  var tanpaKurung = function (t) { return String(t || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); };
+  var j1 = rapiCari_(tanpaKurung(judul)), j2 = rapiCari_(tanpaKurung(vi.title)), j3 = rapiCari_(tanpaKurung(vi.title) + ' ' + (vi.subtitle || ''));
+  var sJ = 0;
+  if (j1 && (j1 === j2 || j1 === j3)) sJ = 3;
+  else if (j1 && j2 && (j2.indexOf(j1) === 0 || j1.indexOf(j2) === 0)) sJ = 2.5;
+  else if (j1 && j2 && (j2.indexOf(j1) >= 0 || j1.indexOf(j2) >= 0)) sJ = 2;
+  else {
+    var t1 = j1.split(' ').filter(function (w) { return w.length > 2; });
+    var t2 = ' ' + j3 + ' ';
+    var sama = t1.filter(function (w) { return t2.indexOf(' ' + w + ' ') >= 0; }).length;
+    if (t1.length && sama / t1.length >= 0.6) sJ = 1;
+  }
+  var p1 = rapiCari_(penulisUtama_(penulis)).split(' ').filter(function (w) { return w.length > 2; });
+  var p2 = ' ' + rapiCari_((vi.authors || []).join(' ')) + ' ';
+  var sP = p1.length && p1.some(function (w) { return p2.indexOf(' ' + w + ' ') >= 0; }) ? 2 : 0;
+  var ada = !!(vi.imageLinks && (vi.imageLinks.thumbnail || vi.imageLinks.smallThumbnail));
+  return {
+    id: it.id, judul: (vi.title || '') + (vi.subtitle ? ': ' + vi.subtitle : ''), penulis: (vi.authors || []).join(', '),
+    terbit: [vi.publisher || '', String(vi.publishedDate || '').slice(0, 4)].filter(String).join(', '),
+    cover: ada ? sampulUrl_(it.id) : '', gb: 'https://books.google.com/books?id=' + encodeURIComponent(it.id),
+    skorJudul: sJ, skorPenulis: sP, skor: sJ + sP + (ada ? 1 : 0)
+  };
+}
+
+function urutKandidat_(items, judul, penulis) {
+  return (items || []).map(function (it) { return nilaiKandidat_(it, judul, penulis); })
+    .sort(function (a, b) { return b.skor - a.skor; });
+}
+
+function nilaiHasil_(L) {
+  var pakai = L.filter(function (x) { return x.cover; })[0];
+  if (!pakai) return { status: 'Tidak ketemu' };
+  if (pakai.skorJudul >= 2 && pakai.skorPenulis >= 2) return { status: 'OK', pilih: pakai };
+  if (pakai.skorJudul >= 1) return { status: 'Ragu', pilih: pakai };
+  return { status: 'Tidak ketemu' };
+}
+
+function ambilJson_(url) {
+  var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  var kode = r.getResponseCode();
+  if (kode === 429) throw new Error('kuota_books_habis');
+  if (kode === 400 || kode === 403) throw new Error('kunci_books_salah');
+  if (kode !== 200) throw new Error('books_gagal');
+  return JSON.parse(r.getContentText() || '{}');
+}
+
+function cariBuku_(judul, penulis) {
+  if (!judul) throw new Error('judul_kosong');
+  var key = kunciBooks_(), pn = penulisUtama_(penulis);
+  var j = ambilJson_(urlCari_('intitle:' + judul + (pn ? ' inauthor:' + pn : ''), key));
+  var L = urutKandidat_(j.items, judul, penulis);
+  if (!L.length || !L[0].cover) {
+    var j2 = ambilJson_(urlCari_(judul + (pn ? ' ' + pn : ''), key));
+    L = L.concat(urutKandidat_(j2.items, judul, penulis));
+    var lihat = {};
+    L = L.filter(function (x) { if (lihat[x.id]) return false; lihat[x.id] = true; return true; }).sort(function (a, b) { return b.skor - a.skor; });
+  }
+  return L.filter(function (x) { return x.cover; }).slice(0, 6);
+}
+
+function isiCoverOtomatis() {
+  var ui = SpreadsheetApp.getUi();
+  try { kunciBooks_(); } catch (x) {
+    ui.alert('Kunci Google Books belum ada', 'Simpan kunci API di Apps Script › Project Settings › Script Properties dengan nama BOOKS_KEY.', ui.ButtonSet.OK);
+    return;
+  }
+  var hasil = denganKunci_(function () {
+    var d = baca_(), hitung = { OK: 0, Ragu: 0, 'Tidak ketemu': 0, lewat: 0 }, ragu = [], tidak = [];
+    d.buku.forEach(function (b) {
+      if (b.cover || b.cekCover === 'Manual' || b.cekCover === 'Dipilih') { hitung.lewat++; return; }
+      var L = [];
+      try { L = cariBuku_(b.judul, b.penulis); } catch (e) {
+        if (/kuota|kunci/.test(String(e.message))) throw e;
+      }
+      var n = nilaiHasil_(L);
+      var baru = {};
+      Object.keys(b).forEach(function (k) { baru[k] = b[k]; });
+      baru.cekCover = n.status;
+      if (n.pilih) { baru.cover = n.pilih.cover; baru.gb = n.pilih.gb; }
+      tulis_(d, b, baru);
+      hitung[n.status]++;
+      if (n.status === 'Ragu') ragu.push(b.no + '. ' + b.judul);
+      if (n.status === 'Tidak ketemu') tidak.push(b.no + '. ' + b.judul);
+      Utilities.sleep(150);
+    });
+    return { hitung: hitung, ragu: ragu, tidak: tidak };
+  });
+  var h = hasil.hitung;
+  ui.alert('Pencarian cover selesai',
+    'Cocok: ' + h.OK + '\nPerlu dicek: ' + h.Ragu + '\nTidak ketemu: ' + h['Tidak ketemu'] + '\nDilewati (sudah ada cover): ' + h.lewat +
+    '\n\nLihat kolom "Cek Cover" di tab Koleksi untuk rinciannya.', ui.ButtonSet.OK);
+}
+
 // ---------- bantuan ----------
 function denganKunci_(f) {
   var lock = LockService.getScriptLock();
@@ -290,6 +431,7 @@ function hash_(s) {
   return b.map(function (x) { return ('0' + ((x + 256) % 256).toString(16)).slice(-2); }).join('');
 }
 
+function url_(s) { s = String(s || '').trim(); return /^https:\/\/[^\s"'<>]+$/.test(s) ? s.slice(0, BATAS.url) : ''; }
 function teks_(s, maks) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').trim().slice(0, maks); }
 function tanggal_(s) { s = String(s || '').trim(); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; }
 function iso_(s) { s = String(s || ''); return /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(s) ? s : ''; }
