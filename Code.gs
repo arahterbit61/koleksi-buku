@@ -11,8 +11,8 @@
  *
  * Sheet1 tidak pernah diubah. Semua data aplikasi ada di tab "Koleksi".
  * Buku yang ingin dibeli ada di tab "Wishlist" (dibuat otomatis saat item pertama disimpan).
- * Pengunjung hanya menerima judul, penulis, kategori, status baca, cover dan sinopsis;
- * dari wishlist hanya judul, penulis, kategori, prioritas dan cover.
+ * Pengunjung hanya menerima judul, penulis, kategori, status baca, cover dan sinopsis.
+ * Wishlist hanya dikirim ke pemilik (yang memasukkan kunci pemilik).
  */
 
 var TAB = 'Koleksi';
@@ -28,7 +28,7 @@ var CEK = ['OK', 'Ragu', 'Tidak ketemu', 'Dipilih', 'Manual'];
 var STATUS = ['Selesai', 'Sedang', 'Sebagian', 'Belum'];
 var BATAS = { judul: 300, penulis: 500, kategori: 80, dipinjam: 120, catatan: 500, sinopsis: 3000, url: 500 };
 var MAKS_GAGAL = 20;          // salah kunci sebanyak ini dalam 10 menit → penyimpanan dikunci sementara
-var CACHE_KATALOG = 'katalog-v3';
+var CACHE_KATALOG = 'katalog-v4';
 
 // Wishlist: buku yang ingin dibeli, di tab terpisah supaya angka koleksi tidak tercampur.
 var TAB_W = 'Wishlist';
@@ -37,7 +37,6 @@ var KOLOM_W = {
   harga: 'Perkiraan Harga', link: 'Link Toko', catatan: 'Catatan', cover: 'Cover', gb: 'Google Books',
   cekCover: 'Cek Cover', dibuat: 'Dibuat', diubah: 'Diubah'
 };
-var PUBLIK_W = ['id', 'judul', 'penulis', 'kategori', 'prioritas', 'cover'];
 var PRIORITAS = ['Tinggi', 'Sedang', 'Rendah'];
 
 // ---------- menu di Google Sheet ----------
@@ -124,8 +123,7 @@ function doGet(e) {
   try {
     var aksi = (e && e.parameter && e.parameter.aksi) || 'katalog';
     if (aksi !== 'katalog') return jawab_({ ok: false, galat: 'aksi_tidak_dikenal' });
-    var k = katalog_();
-    return jawab_({ ok: true, buku: k.buku, wish: k.wish, waktu: new Date().toISOString() });
+    return jawab_({ ok: true, buku: katalog_(), waktu: new Date().toISOString() });
   } catch (x) {
     var m = String((x && x.message) || x);
     return jawab_({ ok: false, galat: /^[a-z_]+$/.test(m) ? m : 'server', pesan: m });
@@ -162,10 +160,11 @@ function katalog_() {
   var cache = CacheService.getScriptCache();
   var ada = cache.get(CACHE_KATALOG);
   if (ada) return JSON.parse(ada);
-  var pilih = function (daftar) {
-    return function (b) { var o = {}; daftar.forEach(function (k) { o[k] = b[k]; }); return o; };
-  };
-  var L = { buku: baca_().buku.map(pilih(PUBLIK)), wish: wishAman_().map(pilih(PUBLIK_W)) };
+  var L = baca_().buku.map(function (b) {
+    var o = {};
+    PUBLIK.forEach(function (k) { o[k] = b[k]; });
+    return o;
+  });
   try { cache.put(CACHE_KATALOG, JSON.stringify(L), 300); } catch (x) { /* terlalu besar untuk cache: lewati */ }
   return L;
 }
