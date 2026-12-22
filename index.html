@@ -71,7 +71,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 32px 0;display:flex;flex-direct
  .mnav button{height:60px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
  .mnav button[aria-current=page]{color:var(--pri)}
  .mnav .plus{justify-self:center;width:64px;height:56px;margin-top:-26px;border:2.5px solid var(--edge);border-radius:18px;background:#FFD45C;color:#1C2452;box-shadow:0 5px 0 var(--edge)}
- body:not([data-role=pemilik]) .mnav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:not([data-role=pemilik]) .mnav{grid-template-columns:repeat(2,minmax(0,1fr))}
  .top .mbrand{flex:1}
  body[data-view=beranda] #daftar,body[data-view=beranda] #wishlist{display:none}
  body[data-view=koleksi] .dash,body[data-view=koleksi] .aside,body[data-view=koleksi] #wishlist{display:none}
@@ -314,7 +314,7 @@ textarea.ta{min-height:110px;resize:vertical;padding-top:10px;padding-bottom:10p
   <a href="#atas" class="on" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Dashboard</a></div>
  <div class="nav"><p class="lbl">Koleksi</p>
   <a href="#daftar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Daftar buku</a>
-  <a href="#wishlist"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Wishlist</a>
+  <a href="#wishlist" class="own"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Wishlist</a>
   <a href="#dipinjam" class="own"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7h11l5 5-5 5H4z"/><circle cx="9" cy="12" r="1.6"/></svg>Sedang dipinjam</a>
   <a href="#penulis"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.3-6.5 8-6.5s7 2 8 6.5"/></svg>Penulis</a></div>
  <div class="nav dlwrap own"><p class="lbl">Data</p>
@@ -409,7 +409,7 @@ textarea.ta{min-height:110px;resize:vertical;padding-top:10px;padding-bottom:10p
 </section>
 </div>
 </div>
-<section id="wishlist" aria-labelledby="h-wish">
+<section id="wishlist" class="own" aria-labelledby="h-wish">
  <div class="hd"><h2 id="h-wish">Wishlist</h2><span class="badge" id="n-wish">0</span><button type="button" class="btn2 sm own" data-act="tambah-w" style="margin-left:auto;border-color:var(--edge)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah wishlist</button></div>
  <p class="note" id="wish-sub" style="margin:-6px 0 16px"></p>
  <ul class="wl" id="wl"></ul>
@@ -424,7 +424,7 @@ textarea.ta{min-height:110px;resize:vertical;padding-top:10px;padding-bottom:10p
  <button type="button" data-go="beranda" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Beranda</button>
  <button type="button" data-go="koleksi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Koleksi</button>
  <button type="button" class="plus add own" aria-label="Tambah buku"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
- <button type="button" data-go="wishlist"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Wishlist</button>
+ <button type="button" data-go="wishlist" class="own"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Wishlist</button>
  <button type="button" data-go="dipinjam" class="own"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7h11l5 5-5 5H4z"/><circle cx="9" cy="12" r="1.6"/></svg>Dipinjam</button>
 </nav>
 
@@ -457,7 +457,7 @@ textarea.ta{min-height:110px;resize:vertical;padding-top:10px;padding-bottom:10p
   </div>
   <div class="m-wish"><label for="f-harga" class="fl">Perkiraan harga (Rp)</label><input id="f-harga" class="inp" inputmode="numeric" placeholder="Misalnya 89000" autocomplete="off"></div>
   <div class="m-wish"><label for="f-link" class="fl">Link toko</label><input id="f-link" class="inp" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></div>
-  <div><label for="f-cat" class="fl">Catatan</label><input id="f-cat" class="inp" placeholder="Misalnya: belum disampul" autocomplete="off"><p class="hint m-wish">Harga, link toko dan catatan hanya terlihat olehmu.</p></div>
+  <div><label for="f-cat" class="fl">Catatan</label><input id="f-cat" class="inp" placeholder="Misalnya: belum disampul" autocomplete="off"><p class="hint m-wish">Seluruh wishlist hanya terlihat olehmu.</p></div>
   <p class="err" id="f-err" role="alert" hidden></p>
  </div>
  <div class="df"><button type="button" class="del" id="hapus" hidden>Hapus buku</button><button type="button" class="btn2" id="batal">Batal</button><button type="submit" class="btn" id="simpan">Simpan</button></div>
@@ -535,7 +535,6 @@ const PR = ['Tinggi', 'Sedang', 'Rendah'];
 const prOf = v => (PR.includes(v) ? v : 'Sedang');
 const prPill = w => { const p = prOf(w.prioritas); return `<span class="pr pr-${p.toLowerCase()}">Prioritas ${p.toLowerCase()}</span>`; };
 const rupiah = h => { const n = Number(String(h ?? '').replace(/\D/g, '')); return n ? 'Rp ' + n.toLocaleString('id-ID') : ''; };
-const pubWOf = w => ({ id: String(w.id), judul: String(w.judul || ''), penulis: String(w.penulis || ''), kategori: String(w.kategori || ''), prioritas: prOf(w.prioritas), cover: amanUrl(w.cover) });
 const sampul = (b, cls) => { const [kc, ink] = katOf(b.kategori || 'Tanpa kategori'), u = amanUrl(b.cover), h = (rapi(b.judul).match(/\p{L}|\d/u) || ['?'])[0].toUpperCase();
   return `<span class="cvw ${cls}" aria-hidden="true" style="background:${kc};color:${ink}"><b>${esc(h)}</b>${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`; };
 
@@ -552,7 +551,7 @@ const S = { books: [], wish: [], wishOk: true, mode: 'buku', loaded: false, role
   q: '', kat: '', st: '', urut: 'no', batas: 30, edit: null, hapusSiap: false, cek: false, fc: { cover: '', gb: '', cekCover: '' } };
 const own = () => S.role === 'pemilik' && !S.pv;
 const B = () => (S.pv ? S.books.map(pubOf) : S.books);
-const BW = () => (S.pv ? S.wish.map(pubWOf) : S.wish);
+const BW = () => (own() ? S.wish : []);   // wishlist hanya untuk pemilik
 
 // ---------- tema ----------
 const MODES = ['light', 'dark', 'auto'];
@@ -584,7 +583,7 @@ function applyRole() {
   const opt = $('urut').querySelector('option[value=baru]');
   opt.disabled = opt.hidden = !o;
   if (!o && S.urut === 'baru') S.urut = 'no';
-  if (!o && document.body.dataset.view === 'dipinjam') setView('beranda');
+  if (!o && (document.body.dataset.view === 'dipinjam' || document.body.dataset.view === 'wishlist')) setView('beranda');
   render();
 }
 
@@ -681,10 +680,11 @@ function renderPenulis() {
 
 function renderWish() {
   const o = own();
+  if (!o) { $('wl').innerHTML = ''; $('wish-kosong').hidden = true; return; }
   const W = [...BW()].sort((a, b) => PR.indexOf(prOf(a.prioritas)) - PR.indexOf(prOf(b.prioritas)) || String(a.dibuat || '').localeCompare(String(b.dibuat || '')));
   $('n-wish').textContent = S.loaded ? W.length : '–';
   const total = o ? W.reduce((t, w) => t + (Number(w.harga) || 0), 0) : 0;
-  $('wish-sub').textContent = o ? `Buku yang ingin kamu beli${total ? ' · perkiraan total ' + rupiah(total) : ''}. Pengunjung hanya melihat judul, penulis, kategori dan prioritas.` : 'Buku yang ingin dimiliki pemilik koleksi ini.';
+  $('wish-sub').textContent = `Buku yang ingin kamu beli${total ? ' · perkiraan total ' + rupiah(total) : ''}. Hanya kamu yang bisa melihat wishlist ini.`;
   $('wl').innerHTML = W.map(w => `<li class="wc"><button type="button" class="wmain" data-act="lihat-w" data-id="${esc(w.id)}">${sampul(w, 'cv-m')}<span class="t"><span class="jd" style="display:block">${esc(rapi(w.judul))}</span><span class="a">${esc(penulisOf(w.penulis) || (o ? 'Penulis belum diisi' : '–'))}</span><span class="wm">${prPill(w)}${o && rupiah(w.harga) ? `<span class="hg">${esc(rupiah(w.harga))}</span>` : ''}</span></span></button>${o ? `<button type="button" class="btn2 sm wbeli" data-act="beli" data-id="${esc(w.id)}">Sudah dibeli</button>` : ''}</li>`).join('');
   const msg = !S.loaded ? 'Memuat…' : o && !S.wishOk ? 'Wishlist butuh Apps Script versi terbaru. Perbarui kodenya di Google Sheet lalu terapkan versi baru.' : !W.length ? (o ? 'Wishlist masih kosong. Tekan Tambah wishlist untuk mencatat buku yang ingin kamu beli.' : 'Belum ada buku di wishlist.') : '';
   $('wish-kosong').textContent = msg; $('wish-kosong').hidden = !msg;
@@ -735,7 +735,7 @@ const kirim = (aksi, extra) => panggil({ body: { aksi, kunci: S.kunci, ...extra 
 
 function simpanCache() {
   if (S.role === 'pemilik') ls.set(K_SEMUA, JSON.stringify({ buku: S.books, wish: S.wish, waktu: S.waktu }));
-  ls.set(K_PUB, JSON.stringify({ buku: S.books.map(pubOf), wish: S.wish.map(pubWOf), waktu: S.waktu }));
+  ls.set(K_PUB, JSON.stringify({ buku: S.books.map(pubOf), waktu: S.waktu }));
 }
 function pakai(L, waktu, W) {
   S.books = L; S.wishOk = Array.isArray(W); S.wish = S.wishOk ? W : [];
@@ -755,7 +755,7 @@ async function ambil(paksa) {
         else throw x;
       }
     }
-    const j = await panggil({ get: true }); pakai(j.buku, j.waktu, j.wish); info('');
+    const j = await panggil({ get: true }); pakai(j.buku, j.waktu, []); info('');
   } catch (x) {
     const ada = S.books.length;
     if (x.code === 'belum_disiapkan' || x.code === 'kunci_belum_diatur') info(PESAN[x.code]);
@@ -765,7 +765,7 @@ async function ambil(paksa) {
 }
 function keluar(diam) {
   S.kunci = ''; ls.del(K_KUNCI); ls.del(K_SEMUA);
-  S.books = S.books.map(pubOf); S.wish = S.wish.map(pubWOf); setRole('tamu'); simpanCache();
+  S.books = S.books.map(pubOf); S.wish = []; setRole('tamu'); simpanCache();
   if (!diam) { toast('Kamu keluar dari mode pemilik di perangkat ini.'); ambil(true); }
 }
 
@@ -1071,7 +1071,7 @@ async function unduh(btn) {
 // ---------- mulai ----------
 {
   const c = S.kunci ? bacaCache(K_SEMUA) : null, p = c || bacaCache(K_PUB);
-  if (p) { S.books = c ? c.buku : p.buku.map(pubOf); S.wish = Array.isArray(p.wish) ? (c ? p.wish : p.wish.map(pubWOf)) : []; S.waktu = p.waktu || ''; S.loaded = true; }
+  if (p) { S.books = c ? c.buku : p.buku.map(pubOf); S.wish = c && Array.isArray(c.wish) ? c.wish : []; S.waktu = p.waktu || ''; S.loaded = true; }
   S.role = S.kunci && c ? 'pemilik' : 'tamu';
 }
 applyRole();
