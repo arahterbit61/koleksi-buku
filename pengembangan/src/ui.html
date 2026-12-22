@@ -1,0 +1,189 @@
+<div class="app">
+<nav class="side" aria-label="Menu utama">
+ <div class="brand"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 6c-2.5-1.6-5.5-2-8-1.5v13c2.5-.5 5.5-.1 8 1.5 2.5-1.6 5.5-2 8-1.5v-13c-2.5-.5-5.5-.1-8 1.5z"/><path d="M12 6v13"/></svg></span>Koleksi Buku</div>
+ <div class="nav"><p class="lbl">Utama</p>
+  <a href="#atas" class="on" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Dashboard</a></div>
+ <div class="nav"><p class="lbl">Koleksi</p>
+  <a href="#daftar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Daftar buku</a>
+  <a href="#wishlist" class="own"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Wishlist</a>
+  <a href="#dipinjam" class="own"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7h11l5 5-5 5H4z"/><circle cx="9" cy="12" r="1.6"/></svg>Sedang dipinjam</a>
+  <a href="#penulis"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.3-6.5 8-6.5s7 2 8 6.5"/></svg>Penulis</a></div>
+ <div class="nav dlwrap own"><p class="lbl">Data</p>
+  <button type="button" class="dl"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Unduh Excel</button></div>
+ <div class="tema" role="radiogroup" aria-labelledby="lbl-tema"><p class="lbl" id="lbl-tema">Tampilan</p><label class="opt"><input type="radio" name="tema" value="light"><span class="o"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Terang</span></label><label class="opt"><input type="radio" name="tema" value="dark"><span class="o"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Gelap</span></label><label class="opt"><input type="radio" name="tema" value="auto"><span class="o"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Ikuti perangkat</span></label></div>
+ <button type="button" class="lnk side-masuk tamu-only" data-masuk>Masuk sebagai pemilik</button>
+</nav>
+
+<div class="mainw">
+<header class="top"><div class="topin">
+ <p class="ttl">Dashboard</p>
+ <div class="brand mbrand"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 6c-2.5-1.6-5.5-2-8-1.5v13c2.5-.5 5.5-.1 8 1.5 2.5-1.6 5.5-2 8-1.5v-13c-2.5-.5-5.5-.1-8 1.5z"/><path d="M12 6v13"/></svg></span>Koleksi Buku</div>
+ <div class="temaw"><button type="button" class="temab" id="tema-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tema-pop" aria-label="Pilih tema tampilan"><svg class="i-light" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-dark" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-auto" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><div class="tpop card" id="tema-pop" role="radiogroup" aria-label="Tema tampilan" hidden><label class="opt"><input type="radio" name="tema2" value="light"><span class="o"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Terang</span></label><label class="opt"><input type="radio" name="tema2" value="dark"><span class="o"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Gelap</span></label><label class="opt"><input type="radio" name="tema2" value="auto"><span class="o"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Ikuti perangkat</span></label></div></div>
+ <div class="find"><label for="cari" class="sr">Cari judul atau penulis</label><input id="cari" class="inp" type="search" placeholder="Cari judul atau penulis" autocomplete="off">
+ <button type="button" class="btn add own"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah buku</button></div>
+</div></header>
+
+<main id="atas">
+<p class="info" id="info" role="status"></p>
+<div class="pub own" id="pub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span id="pub-t">Kamu masuk sebagai pemilik.</span><button type="button" class="lnk" id="cek-cover" hidden></button><button type="button" class="lnk" id="lihat-tamu">Lihat sebagai pengunjung</button><button type="button" class="lnk" id="keluar">Keluar</button></div>
+<div class="pv" role="status"><span>Ini tampilan untuk pengunjung. Peminjam dan catatan tidak terlihat oleh mereka.</span><button type="button" class="btn2 sm" id="pv-x">Kembali ke mode pemilik</button></div>
+
+<section class="card hero dash" aria-labelledby="h-hero">
+ <div class="txt">
+  <p class="date"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span id="tgl"></span></p>
+  <h1 id="h-hero">Koleksi Buku</h1>
+  <div class="pills">
+   <span class="pill"><i style="background:var(--pri)"></i><b id="n-total">–</b><span>Total buku</span></span>
+   <span class="pill"><i style="background:#1B7A47"></i><b id="n-selesai">–</b><span>Selesai dibaca</span></span>
+   <span class="pill"><i style="background:#F2B632"></i><b id="n-belum">–</b><span>Belum dibaca</span></span>
+   <span class="pill own"><i style="background:#C9306A"></i><b id="n-pinjam">–</b><span>Dipinjam</span></span>
+  </div>
+ </div>
+ <svg class="ill" role="img" aria-label="Tumpukan buku" viewBox="0 0 240 190">
+  <ellipse cx="120" cy="176" rx="104" ry="10" fill="var(--track)"/>
+  <rect x="14" y="132" width="200" height="38" rx="7" fill="#3FB6DA" stroke="var(--edge)" stroke-width="3.5"/>
+  <rect x="176" y="138" width="32" height="26" rx="3" fill="#FFFDF8" stroke="var(--edge)" stroke-width="2.5"/><path d="M180 146h24M180 152h24M180 158h24" stroke="#1C2452" stroke-width="1.6"/>
+  <rect x="30" y="140" width="12" height="22" fill="#1C2452"/>
+  <rect x="30" y="96" width="186" height="36" rx="7" fill="#F2994A" stroke="var(--edge)" stroke-width="3.5"/>
+  <rect x="36" y="102" width="30" height="24" rx="3" fill="#FFFDF8" stroke="var(--edge)" stroke-width="2.5"/><path d="M40 110h22M40 116h22" stroke="#1C2452" stroke-width="1.6"/>
+  <rect x="190" y="96" width="10" height="36" fill="#1C2452"/>
+  <rect x="22" y="62" width="176" height="34" rx="7" fill="#C9306A" stroke="var(--edge)" stroke-width="3.5"/>
+  <rect x="160" y="68" width="32" height="22" rx="3" fill="#FFFDF8" stroke="var(--edge)" stroke-width="2.5"/><path d="M164 75h24M164 81h24" stroke="#1C2452" stroke-width="1.6"/>
+  <g transform="rotate(-8 150 34)"><rect x="128" y="2" width="40" height="60" rx="5" fill="#FFD45C" stroke="var(--edge)" stroke-width="3.5"/><path d="M136 14h24M136 22h16" stroke="#1C2452" stroke-width="3" stroke-linecap="round"/><path d="M156 2v16l5-4 5 4V2" fill="#C9306A" stroke="var(--edge)" stroke-width="2.5" stroke-linejoin="round"/></g>
+  <g transform="rotate(12 76 38)"><rect x="60" y="14" width="30" height="48" rx="5" fill="#FFFDF8" stroke="var(--edge)" stroke-width="3.5"/><path d="M66 26h18M66 34h12" stroke="#1C2452" stroke-width="2.5" stroke-linecap="round"/></g>
+ </svg>
+</section>
+
+<section class="dash" aria-labelledby="h-kat">
+ <div class="hd"><h2 id="h-kat">Kategori Buku</h2><span class="badge" id="n-kat">0</span></div>
+ <div class="grid" id="kat"></div>
+</section>
+
+<section class="dash" aria-labelledby="h-st">
+ <div class="hd"><h2 id="h-st">Status Baca</h2><span class="badge">4</span></div>
+ <div class="grid sts" id="st" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px"></div>
+</section>
+
+<div class="two">
+<section id="daftar" aria-labelledby="h-daftar">
+ <div class="hd"><h2 id="h-daftar">Daftar Buku</h2><span class="badge" id="n-daftar">0</span></div>
+ <div class="tools">
+  <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+  <label for="f-st" class="sr">Filter status baca</label>
+  <select id="f-st" class="sel"><option value="">Semua status</option><option value="Selesai">Selesai</option><option value="Sedang">Sedang dibaca</option><option value="Sebagian">Sebagian</option><option value="Belum">Belum dibaca</option></select>
+  <label for="urut" class="sr">Urutkan</label>
+  <select id="urut" class="sel"><option value="no">Urut nomor</option><option value="judul">Judul A–Z</option><option value="penulis">Penulis A–Z</option><option value="baru">Terakhir diubah</option></select>
+  <span class="cnt" id="cnt"></span>
+ </div>
+ <div class="card tbl"><div class="tw"><table>
+  <thead><tr><th scope="col" style="width:7%;padding-left:20px" class="lbl">No</th><th scope="col" style="width:37%" class="lbl">Judul</th><th scope="col" style="width:24%" class="lbl">Penulis</th><th scope="col" style="width:16%" class="lbl">Kategori</th><th scope="col" style="width:16%;padding-right:20px" class="lbl">Status</th></tr></thead>
+  <tbody id="tb"></tbody></table></div>
+  <p class="empty" id="kosong" hidden></p>
+ </div>
+ <ul class="cards" id="cards"></ul>
+ <p class="empty" id="kosong2" hidden style="padding:16px 0"></p>
+ <button type="button" class="btn2 more" id="more" hidden style="border-color:var(--edge)"></button>
+</section>
+
+<div class="aside">
+<section id="dipinjam" class="own" aria-labelledby="h-pj">
+ <div class="hd"><h2 id="h-pj">Sedang Dipinjam</h2><span class="badge" id="n-pj">0</span></div>
+ <div id="pj" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+<section id="penulis" aria-labelledby="h-pn">
+ <div class="hd"><h2 id="h-pn">Penulis Terbanyak</h2></div>
+ <div id="pn" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+<section class="cs backup dlwrap own" aria-label="Cadangan data">
+ <p style="flex:1 1 180px">Simpan salinan koleksimu sebagai file Excel.</p>
+ <button type="button" class="btn2 dl" style="border-color:var(--edge)">Unduh Excel</button>
+</section>
+</div>
+</div>
+<section id="wishlist" class="own" aria-labelledby="h-wish">
+ <div class="hd"><h2 id="h-wish">Wishlist</h2><span class="badge" id="n-wish">0</span><button type="button" class="btn2 sm own" data-act="tambah-w" style="margin-left:auto;border-color:var(--edge)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah wishlist</button></div>
+ <p class="note" id="wish-sub" style="margin:-6px 0 16px"></p>
+ <ul class="wl" id="wl"></ul>
+ <p class="empty" id="wish-kosong" hidden style="padding:8px 0"></p>
+</section>
+<footer class="kaki"><span>Koleksi buku pribadi</span><button type="button" class="lnk tamu-only" data-masuk>Masuk sebagai pemilik</button></footer>
+</main>
+</div>
+</div>
+
+<nav class="mnav" aria-label="Menu bawah">
+ <button type="button" data-go="beranda" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Beranda</button>
+ <button type="button" data-go="koleksi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Koleksi</button>
+ <button type="button" class="plus add own" aria-label="Tambah buku"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button type="button" data-go="wishlist" class="own"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Wishlist</button>
+ <button type="button" data-go="dipinjam" class="own"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7h11l5 5-5 5H4z"/><circle cx="9" cy="12" r="1.6"/></svg>Dipinjam</button>
+</nav>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+<form id="frm" method="dialog" novalidate>
+ <div class="dh"><h2 id="dlg-t">Tambah buku</h2><button type="button" class="x" id="tutup" aria-label="Tutup"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="db">
+  <div><label for="f-judul" class="fl">Judul</label><input id="f-judul" class="inp" autocomplete="off" required><p class="dup" id="f-dup" hidden></p></div>
+  <div><label for="f-penulis" class="fl">Penulis</label><input id="f-penulis" class="inp" list="dl-penulis" autocomplete="off"><datalist id="dl-penulis"></datalist></div>
+  <fieldset class="seg" id="f-kat"><legend>Kategori</legend></fieldset>
+  <div id="katbaru-w" hidden><label for="f-katbaru" class="fl">Nama kategori baru</label><input id="f-katbaru" class="inp" autocomplete="off"></div>
+  <div class="m-wish"><fieldset class="seg" id="f-pr"><legend>Prioritas</legend><label><input type="radio" name="prioritas" value="Tinggi"><span>Tinggi</span></label><label><input type="radio" name="prioritas" value="Sedang"><span>Sedang</span></label><label><input type="radio" name="prioritas" value="Rendah"><span>Rendah</span></label></fieldset><p class="hint">Tinggi = ingin segera dibeli.</p></div>
+  <div class="m-buku"><fieldset class="seg" id="f-st2"><legend>Status baca</legend></fieldset><p class="hint" id="st-hint"></p></div>
+  <div class="cv-f" role="group" aria-labelledby="cv-lbl">
+   <span class="fl" id="cv-lbl">Cover</span>
+   <div class="cv-baris">
+    <span id="cv-pra"></span>
+    <div class="cv-aksi">
+     <div class="cv-tombol"><button type="button" class="btn2 sm" id="cv-cari">Cari di Google Books</button><button type="button" class="lnk" id="cv-hapus" hidden>Hapus cover</button></div>
+     <p class="hint" id="cv-ket" role="status"></p>
+    </div>
+   </div>
+   <div class="cv-hasil" id="cv-hasil" hidden></div>
+   <details class="cv-manual" id="cv-manual"><summary>Tempel link gambar sendiri</summary><input id="f-cover" class="inp" type="url" inputmode="url" placeholder="https://…" autocomplete="off" aria-label="Link gambar cover"></details>
+  </div>
+  <div class="m-buku"><label for="f-sin" class="fl">Sinopsis</label><textarea id="f-sin" class="inp ta" rows="5" maxlength="3000" placeholder="Tulis ringkasan isi buku dengan kata-katamu sendiri"></textarea></div>
+  <div class="two-f m-buku">
+   <div><label for="f-pinjam" class="fl">Dipinjam oleh</label><input id="f-pinjam" class="inp" placeholder="Kosongkan jika ada di rak" autocomplete="off"></div>
+   <div id="tgl-w"><label for="f-tgl" class="fl">Tanggal pinjam</label><input id="f-tgl" class="inp" type="date"></div>
+  </div>
+  <div class="m-wish"><label for="f-harga" class="fl">Perkiraan harga (Rp)</label><input id="f-harga" class="inp" inputmode="numeric" placeholder="Misalnya 89000" autocomplete="off"></div>
+  <div class="m-wish"><label for="f-link" class="fl">Link toko</label><input id="f-link" class="inp" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></div>
+  <div><label for="f-cat" class="fl">Catatan</label><input id="f-cat" class="inp" placeholder="Misalnya: belum disampul" autocomplete="off"><p class="hint m-wish">Seluruh wishlist hanya terlihat olehmu.</p></div>
+  <p class="err" id="f-err" role="alert" hidden></p>
+ </div>
+ <div class="df"><button type="button" class="del" id="hapus" hidden>Hapus buku</button><button type="button" class="btn2" id="batal">Batal</button><button type="submit" class="btn" id="simpan">Simpan</button></div>
+</form>
+</dialog>
+
+<dialog id="dlg-masuk" aria-labelledby="dlgm-t">
+<form id="frm-masuk" method="dialog" novalidate>
+ <div class="dh"><h2 id="dlgm-t">Masuk sebagai pemilik</h2><button type="button" class="x" id="tutup-masuk" aria-label="Tutup"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="db">
+  <p class="hint" style="margin:0">Masukkan kunci pemilik yang kamu atur di Google Sheet. Cukup sekali di perangkat ini.</p>
+  <input type="text" name="username" autocomplete="username" value="Koleksi Buku" class="sr" tabindex="-1" aria-hidden="true">
+  <div><label for="f-kunci" class="fl">Kunci pemilik</label><input id="f-kunci" class="inp" type="password" autocomplete="current-password" required></div>
+  <p class="err" id="fm-err" role="alert" hidden></p>
+ </div>
+ <div class="df"><button type="button" class="btn2" id="batal-masuk" style="margin-left:auto">Batal</button><button type="submit" class="btn" id="masuk">Masuk</button></div>
+</form>
+</dialog>
+
+<dialog id="dlg-detail" aria-labelledby="dd-judul">
+ <div class="dd">
+  <button type="button" class="x dd-x" id="tutup-detail" aria-label="Tutup"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="dd-atas">
+   <div id="dd-cv"></div>
+   <div class="dd-info">
+    <h2 id="dd-judul"></h2>
+    <p id="dd-penulis" class="dd-pn"></p>
+    <div id="dd-pill" class="dd-pill"></div>
+    <p id="dd-pinjam" class="dd-pj" hidden></p>
+    <p id="dd-extra" class="dd-ex" hidden></p>
+   </div>
+  </div>
+  <section class="dd-sin" id="dd-sin-w" aria-labelledby="dd-sin-h"><h3 id="dd-sin-h" class="lbl">Sinopsis</h3><p id="dd-sin"></p><p id="dd-cek" class="dd-cek own" hidden></p></section>
+  <div class="df"><a id="dd-gb" class="lnk" target="_blank" rel="noopener noreferrer" hidden>Lihat di Google Books</a><span class="dd-tb"><button type="button" class="btn2 own" id="dd-beli" hidden style="border-color:var(--edge)">Sudah dibeli</button><button type="button" class="btn own" id="dd-ubah">Ubah buku</button></span></div>
+ </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-u" hidden>Urungkan</button></div>

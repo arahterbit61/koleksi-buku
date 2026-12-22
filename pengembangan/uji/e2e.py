@@ -1,0 +1,113 @@
+import json, time, urllib.request
+from playwright.sync_api import sync_playwright
+URL = 'http://127.0.0.1:8080/'
+K = 'rak-buku-rahasia-2026'
+res = []
+def ok(c, m):
+    res.append((bool(c), m)); print(('ok  - ' if c else 'GAGAL - ') + m)
+vis = lambda pg, sel: pg.evaluate(f"(() => {{ const e = document.querySelector({json.dumps(sel)}); return !!e && !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length); }})()")
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+    pg = ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
+    pg.goto(URL); pg.wait_for_function("document.querySelectorAll('#tb tr').length > 0", timeout=10000)
+    ok(pg.evaluate("document.getElementById('n-total').textContent") == '73', 'pengunjung: 73 buku tampil')
+    ok(not vis(pg, '.find .add') and not vis(pg, '#dipinjam') and vis(pg, '.side-masuk'), 'pengunjung: tanpa tombol tambah & daftar pinjam, ada tautan Masuk')
+    html = pg.content(); store = pg.evaluate("JSON.stringify(localStorage)")
+    print('   cocok:', [w for w in ['Wulan', 'Gilang', 'Nadia', 'catatan uji'] if w in html + store]); ok(not any(w in pg.evaluate('document.body.innerText') + store for w in ['Wulan', 'Gilang', 'Nadia', 'catatan uji']), 'pengunjung: nama peminjam/catatan tidak ada di halaman maupun simpanan')
+    pg.screenshot(path='e_v_desk.png')
+    # masuk salah
+    pg.click('.side-masuk'); pg.fill('#f-kunci', 'kunci-yang-salah-1'); pg.click('#masuk')
+    pg.wait_for_selector('#fm-err:not([hidden])', timeout=5000)
+    ok('tidak cocok' in pg.inner_text('#fm-err'), 'kunci salah: pesan jelas')
+    pg.fill('#f-kunci', K); pg.click('#masuk')
+    pg.wait_for_function("document.body.dataset.role === 'pemilik'", timeout=5000)
+    ok(vis(pg, '.find .add') and pg.evaluate("document.getElementById('n-pj').textContent") == '4', 'pemilik: tombol tambah muncul, 4 buku dipinjam')
+    ok(not pg.evaluate("document.getElementById('dlg-masuk').open"), 'dialog masuk tertutup setelah berhasil')
+    # tambah buku
+    pg.click('.find .add'); pg.fill('#f-judul', 'Laut Bercerita'); pg.fill('#f-penulis', 'Leila S. Chudori')
+    pg.check('input[name=status][value=Sedang]', force=True); pg.fill('#f-pinjam', 'Rani')
+    ok(pg.input_value('#f-tgl') != '', 'isi peminjam mengisi tanggal otomatis')
+    pg.click('#simpan'); pg.wait_for_function("!document.getElementById('dlg').open", timeout=6000)
+    ok(pg.evaluate("document.getElementById('n-total').textContent") == '74' and pg.evaluate("document.getElementById('n-pj').textContent") == '5', 'tambah buku: total 74, dipinjam 5')
+    import urllib.request; sheet = json.loads(urllib.request.urlopen('http://127.0.0.1:8099/__sheet').read())
+    ok(any('Laut Bercerita' in str(r) and 'Rani' in str(r) for r in sheet), 'buku baru tertulis di tab Koleksi')
+    pg.screenshot(path='e_o_desk.png')
+    # sudah kembali + urungkan
+    pg.evaluate("document.querySelector('[data-act=kembali][data-id=b070]').click()")
+    pg.wait_for_function("document.getElementById('n-pj').textContent === '4'", timeout=6000)
+    ok(True, 'Sudah kembali: dipinjam jadi 4')
+    pg.click('#toast-u'); pg.wait_for_function("document.getElementById('n-pj').textContent === '5'", timeout=6000)
+    ok(True, 'urungkan Sudah kembali: kembali 5')
+    # ubah + hapus + urungkan
+    pg.evaluate("document.querySelector('#tb .rowbtn[data-id=b072]') ? document.querySelector('#tb .rowbtn[data-id=b072]').click() : null")
+    if not pg.evaluate("document.getElementById('dlg-detail').open"):
+        pg.select_option('#urut', 'no'); pg.evaluate("document.getElementById('more').click()"); pg.evaluate("document.querySelector('#tb .rowbtn[data-id=b072]').click()")
+    ok(pg.evaluate("document.getElementById('dlg-detail').open"), 'klik judul membuka halaman detail')
+    pg.click('#dd-ubah'); pg.wait_for_timeout(200)
+    pg.click('#hapus'); pg.click('#hapus'); pg.wait_for_function("!document.getElementById('dlg').open", timeout=6000)
+    ok(pg.evaluate("document.getElementById('n-total').textContent") == '73', 'hapus buku: total 73')
+    pg.click('#toast-u'); pg.wait_for_function("document.getElementById('n-total').textContent === '74'", timeout=6000)
+    ok(True, 'urungkan hapus: total 74 lagi')
+    # muat ulang: data dari server, tetap pemilik
+    pg.reload(); pg.wait_for_function("document.body.dataset.role === 'pemilik' && document.getElementById('n-total').textContent === '74'", timeout=8000)
+    ok(True, 'muat ulang: tetap pemilik, data tersimpan di server')
+    # cover & sinopsis
+    pg.evaluate("document.getElementById('urut').value='no'; document.getElementById('urut').dispatchEvent(new Event('change'))")
+    pg.evaluate("document.querySelector('#tb [data-id=b001] .rowbtn').click()"); pg.wait_for_timeout(200)
+    ok('Sinopsis belum ditulis' in pg.inner_text('#dd-sin') and 'Cover belum ada' in pg.inner_text('#dd-cek'), 'detail pemilik: sinopsis kosong & ajakan cari cover')
+    pg.click('#dd-ubah'); pg.wait_for_timeout(200)
+    pg.click('#cv-cari'); pg.wait_for_selector('#cv-hasil:not([hidden]) .cv-pil', timeout=6000)
+    ok(pg.evaluate("document.querySelectorAll('#cv-hasil .cv-pil').length") == 2, 'Cari di Google Books menampilkan 2 pilihan')
+    pg.click('#cv-hasil .cv-pil[data-i="0"]'); pg.wait_for_timeout(100)
+    ok('Dipilih dari Google Books' in pg.inner_text('#cv-ket'), 'memilih cover memperbarui pratinjau')
+    pg.fill('#f-sin', 'Raib bisa menghilang.\nPetualangan di dunia paralel.')
+    pg.click('#simpan'); pg.wait_for_function("!document.getElementById('dlg').open", timeout=6000)
+    sheet = json.loads(urllib.request.urlopen('http://127.0.0.1:8099/__sheet').read()); h = sheet[0]; r = [x for x in sheet if x[0] == 'b001'][0]
+    ok('Eud3DwAAQBAJ' in r[h.index('Cover')] and r[h.index('Cek Cover')] == 'Dipilih' and 'Petualangan' in r[h.index('Sinopsis')], 'cover pilihan & sinopsis tersimpan di Sheet')
+    ok(pg.evaluate("!!document.querySelector('#tb [data-id=b001] .cvw img')"), 'daftar menampilkan cover Bumi')
+    n_cek = pg.inner_text('#cek-cover'); ok('cover perlu dicek' in n_cek, 'tautan "cover perlu dicek" muncul: ' + n_cek)
+    pg.click('#cek-cover'); pg.wait_for_timeout(300)
+    ok(pg.evaluate("!document.querySelector('#tb [data-id=b001]') && !!document.querySelector('.cekchip')"), 'filter perlu dicek menyembunyikan Bumi yang sudah ber-cover')
+    pg.click('.cekchip'); pg.wait_for_timeout(200)
+    # pratinjau pengunjung
+    pg.click('#lihat-tamu'); ok(vis(pg, '.pv') and not vis(pg, '.find .add') and not vis(pg, '.side-masuk'), 'pratinjau pengunjung bekerja')
+    pg.click('#pv-x')
+    # offline
+    sw = pg.evaluate("navigator.serviceWorker.getRegistration().then(r => !!(r && r.active))")
+    ok(sw, 'service worker aktif')
+    ctx.set_offline(True); pg.reload(); pg.wait_for_timeout(1500)
+    ok(pg.evaluate("document.getElementById('n-total').textContent") == '74' and 'offline' in pg.inner_text('#info').lower(), 'offline: halaman & data terakhir tetap tampil dengan pemberitahuan')
+    pg.screenshot(path='e_offline.png')
+    ctx.set_offline(False); pg.wait_for_timeout(1500)
+    ok(pg.inner_text('#info').strip() == '', 'kembali online: pemberitahuan hilang otomatis')
+    # keluar
+    pg.click('#keluar'); pg.wait_for_timeout(800)
+    store = pg.evaluate("JSON.stringify(localStorage)")
+    ok(pg.evaluate("document.body.dataset.role") == 'tamu' and 'rak-buku' not in store and 'Rani' not in store and 'kb-semua' not in store, 'keluar: kunci & data pribadi terhapus dari perangkat')
+    errs=[e for e in errs if '403' not in e and 'ERR_TUNNEL_CONNECTION_FAILED' not in e]; ok(not errs, 'tanpa galat di konsol (selain font Google yang diblokir jaringan uji): ' + '; '.join(errs[:3]))
+    # HP, tema gelap, pemilik
+    m = b.new_context(viewport={'width': 390, 'height': 844}, color_scheme='dark', is_mobile=True, has_touch=True)
+    mp = m.new_page(); mp.goto(URL); mp.wait_for_function("document.querySelectorAll('#cards li').length > 0", timeout=10000)
+    mp.evaluate("localStorage.setItem('kb-tema','auto')"); mp.reload(); mp.wait_for_function("document.querySelectorAll('#cards li').length > 0")
+    ok(mp.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(17, 23, 47)', 'HP: Ikuti perangkat = gelap saat HP gelap')
+    mp.screenshot(path='e_m_v_dark.png')
+    mp.click('.mnav [data-go=koleksi]'); mp.wait_for_timeout(200)
+    mp.evaluate("document.querySelector('#cards [data-id=b001]').click()"); mp.wait_for_timeout(300)
+    ok('Petualangan' in mp.inner_text('#dd-sin') and mp.evaluate("!!document.querySelector('#dd-cv img')") and not mp.evaluate("!!document.querySelector('#dd-cek') && document.querySelector('#dd-cek').offsetWidth"), 'pengunjung HP: detail menampilkan cover & sinopsis, tanpa catatan cek')
+    mp.screenshot(path='e_m_v_detail.png'); mp.evaluate("document.getElementById('dlg-detail').close()"); mp.click('.mnav [data-go=beranda]')
+    mp.evaluate("document.querySelector('.kaki [data-masuk]').click()"); mp.wait_for_timeout(200)
+    mp.screenshot(path='e_m_masuk.png')
+    mp.fill('#f-kunci', K); mp.click('#masuk'); mp.wait_for_function("document.body.dataset.role === 'pemilik'", timeout=6000)
+    mp.screenshot(path='e_m_o.png')
+    mp.click('.mnav .plus'); mp.wait_for_timeout(200); mp.screenshot(path='e_m_form.png')
+    ok(mp.evaluate("document.getElementById('dlg').open"), 'HP: tombol + membuka formulir')
+    # tanpa config
+    n = b.new_context(); np_ = n.new_page()
+    np_.route('**/config.js', lambda r: r.fulfill(status=200, content_type='text/javascript', body="window.KOLEKSI_API='';"))
+    np_.goto(URL); np_.wait_for_timeout(500)
+    ok('config.js' in np_.inner_text('#info'), 'tanpa URL di config.js: muncul petunjuk jelas')
+    b.close()
+print('LULUS' if all(c for c, _ in res) else 'ADA YANG GAGAL')

@@ -1,0 +1,551 @@
+[
+[],
+[
+"no",
+"Judul Buku",
+"Penulis",
+"Kategori",
+"Status Baca",
+"Dipinjam",
+"Foto Cover",
+"Catatan"
+],
+[
+"1",
+"BUMI",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"2",
+"BULAN",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"3",
+"MATAHARI",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"4",
+"BINTANG",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"5",
+"CEROS DAN BATOZAR",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"6",
+"KOMET",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"7",
+"KOMET MINOR",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"8",
+"NEBULA",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"9",
+"SELENA",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"10",
+"RINDU",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"11",
+"FILOSOFI TERAS",
+"HENRY MANAMPIRING",
+"Self Improvement",
+"Sebagian"
+],
+[
+"12",
+"MEDITATIONS",
+"MARCUS AURELIUS",
+"Self Improvement",
+"Belum"
+],
+[
+"13",
+"BELAJAR MARKETING BELAJAR HIDUP",
+"HENRY MANAMPIRING",
+"Self Improvement",
+"Sebagian"
+],
+[
+"14",
+"TERUSLAH BODOH JANGAN PINTAR",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"15",
+"KALA",
+"SYAHID MUHAMMAD",
+"Novel",
+"Selesai"
+],
+[
+"16",
+"AMOR FATI",
+"SYAHID MUHAMMAD",
+"Novel",
+"Selesai"
+],
+[
+"17",
+"EGOSENTRIS",
+"SYAHID MUHAMMAD",
+"Novel",
+"Selesai"
+],
+[
+"18",
+"PARADIGMA",
+"SYAHID MUHAMMAD",
+"Novel",
+"Selesai"
+],
+[
+"19",
+"MASIH BELAJAR",
+"IMAN USMAN",
+"Self Improvement",
+"Selesai"
+],
+[
+"20",
+"BACA BUKU INI SAAT ENGKAU GAGAL",
+"KINANTI LINDA RAHAYU",
+"Self Improvement",
+"Sebagian"
+],
+[
+"21",
+"JANGAN JADI ORANG TUA DURHAKA",
+"AHMAD RIFA'I RIF'AN",
+"Edukasi",
+"Sebagian"
+],
+[
+"22",
+"MENJADI MANUSIA MENJADI HAMBA",
+"FAHRUDDIN FAIZ",
+"Edukasi",
+"Sebagian"
+],
+[
+"23",
+"EFFORTLESS",
+"GREG MCKEOWN",
+"Self Improvement",
+"Belum"
+],
+[
+"24",
+"THE VISUAL MBA",
+"JASON BARRON",
+"Edukasi",
+"Selesai"
+],
+[
+"25",
+"THE PSYCHOLOGY OF MONEY",
+"MORGAN HOUSEL",
+"Self Improvement",
+"Sebagian"
+],
+[
+"26",
+"ATOMIC HABITS",
+"JAMES CLEAR",
+"Self Improvement",
+"Sebagian"
+],
+[
+"27",
+"MEMENANGKAN INDONESIA",
+"ANIES RASYID BASWEDAN, PH.D.",
+"Edukasi",
+"Sebagian"
+],
+[
+"28",
+"RICH DAD POOR DAD",
+"ROBERT T. KIYOSAKI",
+"Edukasi",
+"Selesai"
+],
+[
+"29",
+"PENDIDIKAN KAUM TERTINDAS",
+"PAULO FREIRE",
+"Edukasi",
+"Belum"
+],
+[
+"30",
+"MAKANYA, MIKIR!",
+"ABIGAIL LIMURIA & CANIA CITTA",
+"Self Improvement",
+"Selesai"
+],
+[
+"31",
+"LAUT BERCERITA",
+"LEILA S. CHUDORI",
+"Novel",
+"Sebagian"
+],
+[
+"32",
+"SEPORSI MIE AYAM SEBELUM MATI",
+"BRIAN KHRISNA",
+"Novel",
+"Belum"
+],
+[
+"33",
+"DIKTA & HUKUM",
+"DHIA'AN FARAH",
+"Novel",
+"Selesai"
+],
+[
+"34",
+"BUNGKAM SUARA",
+"J.S. KHAIREN",
+"Novel",
+"Selesai"
+],
+[
+"35",
+"ANAK KECIL YANG KEHILANGAN PUNDAKNYA",
+"KHOIRUL TRIAN",
+"Novel",
+"Selesai"
+],
+[
+"36",
+"AYAH, INI ARAHNYA KE MANA, YA?",
+"KHOIRUL TRIAN",
+"Novel",
+"Selesai"
+],
+[
+"37",
+"ADA DUKA DI BAWAH TELAPAK KAKI IBU",
+"KHOIRUL TRIAN",
+"Novel",
+"Selesai"
+],
+[
+"38",
+"THE 20 GREAT ECONOMIST",
+"FIKRA MULJANI",
+"Edukasi",
+"Sebagian"
+],
+[
+"39",
+"WHAT'S SO WRONG ABOUT YOUR TRAUMA & EXPECTATION",
+"ARDHI MOHAMAD",
+"Self Improvement",
+"Sebagian"
+],
+[
+"40",
+"WHAT'S SO WRONG ABOUT YOUR LIFE",
+"ARDHI MOHAMAD",
+"Self Improvement",
+"Selesai"
+],
+[
+"41",
+"WHAT'S SO WRONG ABOUT YOUR SELF HEALING",
+"ARDHI MOHAMAD",
+"Self Improvement",
+"Selesai"
+],
+[
+"42",
+"LONELINESS IS MY BEST FRIEND",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Selesai"
+],
+[
+"43",
+"TOXIC & MANIPULATIVE",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Belum"
+],
+[
+"44",
+"SORRY, MY YOUNGER SELF, I CAN'T MAKE YOU HAPPY",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Sebagian"
+],
+[
+"45",
+"JIKA KITA TAK PERNAH JATUH CINTA",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Selesai"
+],
+[
+"46",
+"JIKA KITA TAK PERNAH JADI APA-APA",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Selesai"
+],
+[
+"47",
+"JIKA KITA TAK PERNAH BAIK-BAIK SAJA",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Selesai"
+],
+[
+"48",
+"OVERTHINKING IS MY HOBBY, AND I HATE IT",
+"ALVI SYAHRIN",
+"Self Improvement",
+"Selesai"
+],
+[
+"49",
+"PEREKONOMIAN RAKYAT KALIMANTAN",
+"YAE (YAYASAN AGRO EKONOMIKA)",
+"Edukasi",
+"Belum"
+],
+[
+"50",
+"FILSAFAT PENDIDIKAN",
+"DR. DWI SEPTIWIHARTI, S.S., M.PHIL.",
+"Edukasi",
+"Sebagian"
+],
+[
+"51",
+"SPSS PANDUAN MUDAH OLAH DATA BAGI MAHASISWA & UMUM",
+"DUWI PRIYATNO",
+"Edukasi",
+"Selesai"
+],
+[
+"52",
+"MACROECONOMICS",
+"GORDON",
+"Edukasi",
+"Belum"
+],
+[
+"53",
+"MIKRO EKONOMI TEORI PENGANTAR EDISI KETIGA",
+"SADONO SUKIRNO",
+"Edukasi",
+"Belum"
+],
+[
+"54",
+"THE ECONOMICS OF EDUCATION",
+"PROF. DR. VEITHZAL RIVAI ZAINAL, S.E., M.M., M.B.A.\nDR. HARYADI KAMAL, S.E., M.M.S.\nDR. NASIR MUHAMMAD, S.E., M.M.",
+"Edukasi",
+"Belum"
+],
+[
+"55",
+"MODEL-MODEL PEMBELAJARAN MENGEMBANGKAN PROFESIONALISME GURU EDISI KEDUA",
+"DR. RUSMAN, M.PD",
+"Edukasi",
+"Belum"
+],
+[
+"56",
+"CARA MUDAH MEMAHAMI MAKROEKONOMI",
+"DR. LANA SOELISTIANINGSIH",
+"Edukasi",
+"Sebagian"
+],
+[
+"57",
+"KAMUS LENGKAP EKONOMI",
+"",
+"Edukasi",
+"Sedang"
+],
+[
+"58",
+"ANIMAL FARM",
+"GEORGE ORWELL",
+"Edukasi",
+"Belum"
+],
+[
+"59",
+"CANTIK ITU LUKA",
+"EKA KURNIAWAN",
+"Novel",
+"Sedang"
+],
+[
+"60",
+"BUKU UNTUK ORANG BINGUNG",
+"ANIES RASYID BASWEDAN, PH.D.",
+"Self Improvement",
+"Sedang"
+],
+[
+"61",
+"PULANG - PERGI",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"62",
+"PERGI",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"63",
+"PULANG",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"64",
+"SANG EKSEKUTOR",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"65",
+"NEGERI DI UJUNG TANDUK",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"66",
+"BANDIT - BANDIT BERKELAS",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"67",
+"BEDEBAH DI UJUNG TANDUK",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"68",
+"NEGERI PARA BEDEBAH",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"69",
+"TANAH PARA BANDIT",
+"TERE LIYE",
+"Novel",
+"Selesai"
+],
+[
+"70",
+"JANJI",
+"TERE LIYE",
+"Novel",
+"Selesai",
+"Wulan",
+"",
+"catatan uji"
+],
+[
+"71",
+"METODE PENELITIAN KUANTITATIF, KUALITATIF DAN R&D",
+"PROF. DR. SUGIYONO",
+"Edukasi",
+"Sebagian",
+"Gilang",
+"",
+"catatan uji"
+],
+[
+"72",
+"DOMPET AYAH SEPATU IBU",
+"J.S. KHAIREN",
+"Novel",
+"Sebagian",
+"Nadia",
+"",
+"catatan uji"
+],
+[
+"73",
+"PAREIDOLIA",
+"TERE LIYE",
+"Novel",
+"Belum",
+"Nadia",
+"",
+"catatan uji"
+],
+[
+"74"
+],
+[
+"75"
+],
+[
+"76"
+],
+[
+"77"
+],
+[
+"78"
+]
+]
