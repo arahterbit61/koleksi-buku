@@ -52,3 +52,7 @@ Versi terakhir saat folder ini dibuat (22 Desember 2026): deployment Apps Script
 - Kunci Google Books (`BOOKS_KEY`) dan kunci pemilik (`KUNCI_SALT`/`KUNCI_HASH`) hanya ada di Script Properties milik pemilik. Jangan pernah dimasukkan ke kode, repo atau template.
 - Pengunjung hanya menerima kolom publik buku. Wishlist, peminjam, tanggal pinjam, catatan dan status cek cover hanya dikirim ke pemilik.
 - `siapkanData()` menyalin dari Sheet1 yang punya kolom "Judul Buku". Untuk template yang dijual, perlu jalur "mulai dari Sheet kosong".
+
+## Cover dari foto sendiri
+
+Cover buatan sendiri disimpan di `../covers/` dengan nama `<id>-<8 huruf kode isi>.jpg`, misalnya `b011-ae589169.jpg`, lebar paling besar 400px. Service worker menyimpan gambar dari alamat sendiri secara permanen. Jadi kalau sebuah cover diganti, buat file dengan nama baru (kodenya otomatis berubah karena isinya beda), lalu tulis alamat barunya di kolom Cover dengan Cek Cover = `Manual`.
